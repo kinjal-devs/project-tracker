@@ -48,13 +48,30 @@
   }
   async function connect() {
     const key = document.querySelector('#githubAnonKey')?.value.trim();
+    const status = document.querySelector('#githubStatus');
     if (!key) return toast('Paste your Supabase anon / publishable key first.');
     localStorage.setItem(KEY, key);
     client = null;
     const c = getClient();
-    if (!c) return toast('Could not initialise Supabase. Check the public key.');
-    const { error } = await c.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: location.origin + location.pathname } });
-    if (error) toast(error.message);
+    if (!c) return toast('Could not initialise Supabase. Check the public key and reload the app.');
+    const button = document.querySelector('[data-github-action="connect"]');
+    if (button) { button.disabled = true; button.textContent = 'Opening GitHub…'; }
+    if (status) status.textContent = 'Starting secure GitHub sign-in…';
+    try {
+      const { data: result, error } = await c.auth.signInWithOAuth({
+        provider: 'github',
+        options: { redirectTo: location.origin + location.pathname, skipBrowserRedirect: true }
+      });
+      if (error) throw error;
+      if (!result?.url) throw new Error('Supabase did not return a GitHub sign-in URL. Check that the GitHub provider is enabled and saved in Supabase.');
+      if (status) status.textContent = 'Opening GitHub authorization…';
+      location.assign(result.url);
+    } catch (error) {
+      const message = error?.message || 'Could not start GitHub sign-in.';
+      if (status) status.textContent = message;
+      toast(message);
+      if (button) { button.disabled = false; button.textContent = 'Connect GitHub'; }
+    }
   }
   async function refresh() {
     const key = document.querySelector('#githubAnonKey')?.value.trim();
