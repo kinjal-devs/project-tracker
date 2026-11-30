@@ -1,6 +1,7 @@
 // Authenticated GitHub App data API for Project Tracker.
 // Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GITHUB_APP_PRIVATE_KEY
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { importPKCS1, importPKCS8, SignJWT } from "npm:jose@5";
 
 const cors = {
   "Access-Control-Allow-Origin": "https://kinjal-devs.github.io",
@@ -10,19 +11,17 @@ const cors = {
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { ...cors, "Content-Type": "application/json" },
 });
-const enc = (s: string) => btoa(s).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-function pemBytes(pem: string) {
-  const clean = pem.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g, "");
-  return Uint8Array.from(atob(clean), c => c.charCodeAt(0));
-}
-async function appJwt(appId: string, privateKey: string) {
+async function appJwt(appId: string, pem: string) {
+  const key = pem.includes("BEGIN RSA PRIVATE KEY")
+    ? await importPKCS1(pem, "RS256")
+    : await importPKCS8(pem, "RS256");
   const now = Math.floor(Date.now() / 1000);
-  const header = enc(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const payload = enc(JSON.stringify({ iat: now - 30, exp: now + 8 * 60, iss: appId }));
-  const input = header + "." + payload;
-  const key = await crypto.subtle.importKey("pkcs8", pemBytes(privateKey), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(input));
-  return input + "." + enc(String.fromCharCode(...new Uint8Array(sig)));
+  return await new SignJWT({})
+    .setProtectedHeader({ alg: "RS256", typ: "JWT" })
+    .setIssuedAt(now - 30)
+    .setExpirationTime(now + 8 * 60)
+    .setIssuer(appId)
+    .sign(key);
 }
 Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -70,7 +69,9 @@ Deno.serve(async req => {
     if (!data.repositories || data.repositories.length < 100) break;
   }
   if (ghRepos.length) {
-    const rows = ghRepos.map(r => ({ repo_id: r.id, installation_id: install.installation_id, full_name: r.full_name, is_private: !!r.private, default_branch: r.default_branch || null, html_url: r.html_url || null }));
+    const { data: priorRows } = await db.from("github_repositories").select("repo_id,is_tracked").eq("installation_id", install.installation_id);
+    const tracked = new Map((priorRows || []).map((r: any) => [r.repo_id, r.is_tracked]));
+    const rows = ghRepos.map(r => ({ repo_id: r.id, installation_id: install.installation_id, full_name: r.full_name, is_private: !!r.private, default_branch: r.default_branch || null, html_url: r.html_url || null, is_tracked: tracked.get(r.id) ?? false }));
     const { error } = await db.from("github_repositories").upsert(rows, { onConflict: "repo_id", ignoreDuplicates: false });
     if (error) return json({ error: "Could not sync repository list.", detail: error.message }, 500);
   }
