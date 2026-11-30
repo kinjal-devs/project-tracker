@@ -1,0 +1,2 @@
+[functions.github-sync]
+verify_jwt = false
