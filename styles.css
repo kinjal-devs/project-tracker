@@ -191,3 +191,24 @@ body[data-theme="dark"] .mobile-menu{background:#34304f;color:#c0b5ff}
 
 /* Add breathing room between the dashboard stats and project panel on mobile */
 @media(max-width:720px){.stats{row-gap:14px;margin-bottom:18px}.stats+.panel{margin-top:0}}
+
+
+/* Project phase checklists */
+.phase-list{display:grid;gap:16px}
+.phase-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.phase-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.phase-kicker{display:block;color:var(--purple);font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:6px}
+.phase-heading h2{margin:0 0 5px;font-size:19px}
+.phase-heading small{color:var(--muted);font-size:11px}
+.phase-checklist{display:grid;gap:12px;margin:0 0 16px}
+.phase-task{display:flex;align-items:center;gap:13px;min-height:36px;cursor:pointer;font-size:15px;font-weight:600}
+.phase-task input{appearance:none;width:23px;height:23px;flex:none;border:2px solid #8b8e9d;border-radius:50%;background:transparent;margin:0;display:grid;place-items:center;cursor:pointer}
+.phase-task input:checked{background:var(--purple);border-color:var(--purple)}
+.phase-task input:checked:after{content:'✓';color:#fff;font-size:14px;font-weight:800}
+.phase-task span{flex:1;min-width:0}
+.phase-task.is-done span{text-decoration:line-through;color:var(--muted)}
+.phase-task-delete{border:0;background:transparent;color:var(--muted);font-size:20px;padding:2px 7px;opacity:.55}
+.phase-task-delete:hover{opacity:1;color:var(--red)}
+.phase-empty{margin:0 0 8px}
+.phase-add-task{width:100%;text-align:center}
+@media(max-width:720px){.phase-card{padding:17px}.phase-heading h2{font-size:17px}.phase-task{font-size:14px;gap:11px}.phase-task input{width:22px;height:22px}.phase-heading{gap:8px}.phase-heading .btn{padding:8px 10px;font-size:10px}}
