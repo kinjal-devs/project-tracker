@@ -30,6 +30,7 @@
       <p class="muted small">Turning a repository off only hides it from Project Tracker. It does not remove it from GitHub or revoke the GitHub App installation.</p>
     </section>`;
   }
+  function remount() { document.querySelector('#githubIntegration')?.remove(); mount(); }
   function mount() {
     const content = document.querySelector('#content');
     if (!content || !content.querySelector('h1')?.textContent.includes('Settings & backup')) return;
@@ -69,7 +70,7 @@
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Repository sync failed');
       data = result;
-      mount();
+      remount();
       const s = document.querySelector('#githubStatus');
       if (s) s.textContent = 'Connected as @' + result.account + ' · ' + result.repositories.length + ' repositories found';
     } catch (error) {
@@ -92,7 +93,7 @@
       if (!response.ok) throw new Error(result.error || 'Could not update repository');
       const repo = data.repositories.find(r => String(r.repo_id) === String(repoId));
       if (repo) repo.is_tracked = checked;
-      mount();
+      remount();
       toast(checked ? 'Repository added to tracker' : 'Repository hidden from tracker');
     } catch (error) { toast(error.message); }
   }
