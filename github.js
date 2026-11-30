@@ -59,13 +59,30 @@
     const button = document.querySelector('[data-github-action="connect"]');
     if (button) { button.disabled = true; button.textContent = 'Opening GitHub…'; }
     if (status) status.textContent = 'Redirecting securely to GitHub…';
-    // Start the OAuth authorization endpoint directly. This avoids a second
-    // redirect being triggered by the Supabase SDK inside the mobile PWA.
-    const authorize = new URL(SUPABASE_URL + '/auth/v1/authorize');
-    authorize.searchParams.set('provider', 'github');
-    authorize.searchParams.set('redirect_to', 'https://kinjal-devs.github.io/project-tracker/');
-    authorize.searchParams.set('apikey', key);
-    window.location.assign(authorize.toString());
+    // Let supabase-js make the authorization request with the publishable
+    // key in the expected request headers, then navigate to GitHub's URL.
+    const c = getClient();
+    if (!c) {
+      if (status) status.textContent = 'Supabase client did not initialize. Please reload and try again.';
+      if (button) { button.disabled = false; button.textContent = 'Connect GitHub'; }
+      return;
+    }
+    const { data: authData, error } = await c.auth.signInWithOAuth({
+      provider: 'github',
+      options: {
+        redirectTo: 'https://kinjal-devs.github.io/project-tracker/',
+        skipBrowserRedirect: true,
+        scopes: 'read:user user:email'
+      }
+    });
+    if (error || !authData?.url) {
+      const message = error?.message || 'Supabase did not return a GitHub authorization URL.';
+      if (status) status.textContent = message;
+      if (button) { button.disabled = false; button.textContent = 'Connect GitHub'; }
+      toast(message);
+      return;
+    }
+    window.location.assign(authData.url);
   }
   async function refresh() {
     const key = document.querySelector('#githubAnonKey')?.value.trim();
