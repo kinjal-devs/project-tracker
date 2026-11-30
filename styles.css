@@ -212,3 +212,5 @@ body[data-theme="dark"] .mobile-menu{background:#34304f;color:#c0b5ff}
 .phase-empty{margin:0 0 8px}
 .phase-add-task{width:100%;text-align:center}
 @media(max-width:720px){.phase-card{padding:17px}.phase-heading h2{font-size:17px}.phase-task{font-size:14px;gap:11px}.phase-task input{width:22px;height:22px}.phase-heading{gap:8px}.phase-heading .btn{padding:8px 10px;font-size:10px}}
+
+body[data-theme="dark"] .phase-card{background:#22283a;color:var(--ink);border-color:var(--line)}
