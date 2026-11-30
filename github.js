@@ -66,7 +66,6 @@
         options: { redirectTo: 'https://kinjal-devs.github.io/project-tracker/' }
       });
       if (error) throw error;
-      if (error) throw error;
       if (!result?.url) throw new Error('Supabase did not return a GitHub sign-in URL. Check that the GitHub provider is enabled and saved in Supabase.');
       if (status) status.textContent = 'Opening GitHub authorization…';
       window.location.href = result.url;
