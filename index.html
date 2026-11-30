@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="A personal home for all your projects, tasks, notes and goals.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>Project Tracker</title>
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-view="overview"><span class="brand-mark">✦</span><span>Project<span class="brand-light">space</span><small>YOUR PERSONAL HQ</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-item" data-view="projects"><span>▦</span> All projects <b id="projectNavCount">0</b></button>
+      <button class="nav-item" data-view="tasks"><span>☷</span> My tasks</button>
+      <button class="nav-item" data-view="calendar"><span>▦</span> Calendar</button>
+      <button class="nav-item" data-view="board"><span>▤</span> Board</button>
+      <div class="workspace-label second">ORGANISE</div>
+      <button class="nav-item" data-view="notes"><span>▧</span> Notes & resources</button>
+      <button class="nav-item" data-view="finance"><span>◉</span> Budgets</button>
+      <button class="nav-item" data-view="goals"><span>◎</span> Goals & ideas</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="storage-card"><div class="storage-icon">⌂</div><div><strong>Your space</strong><small>Saved on this device</small></div><span class="live-dot"></span></div>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Settings & backup</button>
+      <div class="profile"><div class="avatar">K</div><div><strong>My workspace</strong><small>Personal account</small></div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button><div class="crumb" id="crumb">Workspace / <strong>Overview</strong></div><div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" id="quickAdd" title="Quick add">＋</button><div class="avatar small-avatar">K</div></div></header>
+    <section class="content" id="content"></section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script src="./app.js"></script>
+</body>
+</html>
