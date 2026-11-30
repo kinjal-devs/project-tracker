@@ -55,26 +55,17 @@
     if (!key) return toast('Paste your Supabase anon / publishable key first.');
     localStorage.setItem(KEY, key);
     client = null;
-    const c = getClient();
-    if (!c) return toast('Could not initialise Supabase. Check the public key and reload the app.');
+    if (!window.supabase?.createClient) return toast('Supabase library did not load. Reload the page and try again.');
     const button = document.querySelector('[data-github-action="connect"]');
     if (button) { button.disabled = true; button.textContent = 'Opening GitHub…'; }
-    if (status) status.textContent = 'Starting secure GitHub sign-in…';
-    try {
-      const { data: result, error } = await c.auth.signInWithOAuth({
-        provider: 'github',
-        options: { redirectTo: 'https://kinjal-devs.github.io/project-tracker/' }
-      });
-      if (error) throw error;
-      if (!result?.url) throw new Error('Supabase did not return a GitHub sign-in URL. Check that the GitHub provider is enabled and saved in Supabase.');
-      if (status) status.textContent = 'Opening GitHub authorization…';
-      window.location.href = result.url;
-    } catch (error) {
-      const message = error?.message || 'Could not start GitHub sign-in.';
-      if (status) status.textContent = message;
-      toast(message);
-      if (button) { button.disabled = false; button.textContent = 'Connect GitHub'; }
-    }
+    if (status) status.textContent = 'Redirecting securely to GitHub…';
+    // Start the OAuth authorization endpoint directly. This avoids a second
+    // redirect being triggered by the Supabase SDK inside the mobile PWA.
+    const authorize = new URL(SUPABASE_URL + '/auth/v1/authorize');
+    authorize.searchParams.set('provider', 'github');
+    authorize.searchParams.set('redirect_to', 'https://kinjal-devs.github.io/project-tracker/');
+    authorize.searchParams.set('apikey', key);
+    window.location.assign(authorize.toString());
   }
   async function refresh() {
     const key = document.querySelector('#githubAnonKey')?.value.trim();
