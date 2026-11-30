@@ -273,3 +273,28 @@ body[data-theme="dark"] .activity-cell.level-2{background:#28704f}
 body[data-theme="dark"] .activity-cell.level-3{background:#329765}
 body[data-theme="dark"] .activity-cell.level-4{background:#53c486}
 @media(max-width:720px){.activity-panel{padding:15px}.activity-heatmap-wrap{padding-bottom:12px}.activity-weekdays{font-size:8px}}
+
+
+/* GitHub integration */
+.github-integration{margin:0 0 18px;min-width:0}
+.github-panel-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.github-panel-head h3{font-size:19px;margin:12px 0 5px}
+.github-panel-head p,.github-setup-note p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+.github-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#242936;color:#fff;font-size:24px;flex:none}
+.github-setup-note{margin:16px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft,#f7f7fb)}
+.github-setup-note strong{font-size:12px;display:block;margin-bottom:5px}
+.github-integration .field{margin:14px 0}
+.github-integration .field input{width:100%;box-sizing:border-box}
+.github-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.github-status{font-size:12px;color:var(--muted);padding:9px 0}
+.github-repo-list,.github-commits{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.github-repo-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.github-repo-row strong,.github-commit-row strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.github-repo-row small,.github-commit-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.github-track{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;cursor:pointer}
+.github-track input{width:17px;height:17px;accent-color:var(--purple)}
+.github-commits h4{font-size:13px;margin:4px 0 8px}
+.github-commit-row{display:block;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);color:inherit}
+.github-commit-row span{display:block;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+body[data-theme="dark"] .github-setup-note{background:#1a2030;border-color:#3a425b}
+@media(max-width:520px){.github-actions .btn{flex:1}.github-repo-row{align-items:flex-start;flex-direction:column}.github-track{padding-left:1px}}
