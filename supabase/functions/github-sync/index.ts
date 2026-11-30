@@ -140,8 +140,9 @@ Deno.serve(async (req) => {
 
   if (event === "push" && payload.repository && Number.isFinite(installationId) && installationId > 0) {
     const repo = payload.repository;
+    const { data: priorRepo } = await db.from("github_repositories").select("is_tracked").eq("repo_id", repo.id).maybeSingle();
     const { error: repoError } = await db.from("github_repositories").upsert(
-      [repositoryRow(repo, installationId)],
+      [{ ...repositoryRow(repo, installationId), is_tracked: priorRepo?.is_tracked ?? false }],
       { onConflict: "repo_id", ignoreDuplicates: false },
     );
     if (repoError) return json({ error: "Could not save pushed repository.", detail: repoError.message }, 500);
