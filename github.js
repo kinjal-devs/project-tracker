@@ -23,7 +23,7 @@
       <div class="github-panel-head"><div><span class="tag green">Webhook verified</span><h3>GitHub integration</h3><p>Connect your GitHub account, choose which repositories appear here, and view commit activity.</p></div><span class="github-mark">⌘</span></div>
       <div class="github-setup-note"><strong>Secure connection setup</strong><p>Use the Supabase public anon/publishable key below. Your GitHub App private key is stored only in Supabase, never in this browser.</p></div>
       <div class="field"><label for="githubAnonKey">Supabase anon / publishable key</label><input id="githubAnonKey" type="password" autocomplete="off" placeholder="Paste the public key from Supabase" value="${esc(key)}"></div>
-      <div class="github-actions"><button class="btn" data-github-action="connect">Connect GitHub</button><button class="btn secondary" data-github-action="refresh">↻ Refresh repositories</button><button class="btn ghost" data-github-action="disconnect">Disconnect</button></div>
+      <div class="github-actions"><button type="button" class="btn" data-github-action="connect">Connect GitHub</button><button type="button" class="btn secondary" data-github-action="refresh">↻ Refresh repositories</button><button type="button" class="btn ghost" data-github-action="disconnect">Disconnect</button></div>
       <div class="github-status" id="githubStatus">Not connected yet</div>
       <div class="github-repo-list">${repos.length ? repos.map(r => `<div class="github-repo-row"><div><strong>${esc(r.full_name)}</strong><small>${r.is_private ? 'Private' : 'Public'} · ${esc(r.default_branch || 'default branch')}</small></div><label class="github-track"><input type="checkbox" data-github-repo="${r.repo_id}" ${r.is_tracked ? 'checked' : ''}><span>Show in tracker</span></label></div>`).join('') : '<p class="muted small">Your repositories will appear here after setup and connection.</p>'}</div>
       <div class="github-commits"><h4>Recent commits ${commits.length ? '(' + commits.length + ')' : ''}</h4>${commits.length ? commits.slice(0,20).map(c => {const repo = repos.find(r => String(r.repo_id) === String(c.repo_id)); return `<a class="github-commit-row" href="${esc(c.commit_url || '#')}" target="_blank" rel="noopener"><strong>${esc(repo?.full_name || 'Repository')}</strong><span>${esc(c.message || 'Commit')}</span><small>${esc(c.author_name || 'Unknown')} · ${c.committed_at ? new Date(c.committed_at).toLocaleString() : ''}</small></a>`;}).join('') : '<p class="muted small">Commits from selected repositories will appear here.</p>'}</div>
@@ -39,23 +39,6 @@
     if (card) {
       card.insertAdjacentHTML('beforebegin', panel());
       const integration = content.querySelector('#githubIntegration');
-      integration?.querySelectorAll('[data-github-action]').forEach(button => {
-        button.addEventListener('click', event => {
-          event.preventDefault();
-          event.stopPropagation();
-          const action = button.dataset.githubAction;
-          if (action === 'connect') connect();
-          if (action === 'refresh') refresh();
-          if (action === 'disconnect') {
-            const c = getClient();
-            if (c) c.auth.signOut();
-            data = { account: null, repositories: [], commits: [] };
-            const status = document.querySelector('#githubStatus');
-            if (status) status.textContent = 'Disconnected';
-            toast('GitHub signed out on this device');
-          }
-        });
-      });
     }
     restoreSessionStatus();
   }
@@ -80,12 +63,13 @@
     try {
       const { data: result, error } = await c.auth.signInWithOAuth({
         provider: 'github',
-        options: { redirectTo: location.origin + location.pathname, skipBrowserRedirect: true }
+        options: { redirectTo: 'https://kinjal-devs.github.io/project-tracker/' }
       });
+      if (error) throw error;
       if (error) throw error;
       if (!result?.url) throw new Error('Supabase did not return a GitHub sign-in URL. Check that the GitHub provider is enabled and saved in Supabase.');
       if (status) status.textContent = 'Opening GitHub authorization…';
-      location.assign(result.url);
+      window.location.href = result.url;
     } catch (error) {
       const message = error?.message || 'Could not start GitHub sign-in.';
       if (status) status.textContent = message;
@@ -134,12 +118,16 @@
       toast(checked ? 'Repository added to tracker' : 'Repository hidden from tracker');
     } catch (error) { toast(error.message); }
   }
+  // Capture the tap before any parent navigation or form handler can consume it.
   document.addEventListener('click', event => {
-    const button = event.target.closest('[data-github-action]');
+    const button = event.target instanceof Element ? event.target.closest('[data-github-action]') : null;
     if (!button) return;
-    if (button.dataset.githubAction === 'connect') connect();
-    if (button.dataset.githubAction === 'refresh') refresh();
-    if (button.dataset.githubAction === 'disconnect') {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const action = button.dataset.githubAction;
+    if (action === 'connect') connect();
+    else if (action === 'refresh') refresh();
+    else if (action === 'disconnect') {
       const c = getClient();
       if (c) c.auth.signOut();
       data = { account: null, repositories: [], commits: [] };
@@ -147,7 +135,7 @@
       if (status) status.textContent = 'Disconnected';
       toast('GitHub signed out on this device');
     }
-  });
+  }, true);
   document.addEventListener('change', event => {
     const input = event.target.closest('[data-github-repo]');
     if (input) toggle(input.dataset.githubRepo, input.checked);
