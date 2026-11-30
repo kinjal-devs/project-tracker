@@ -214,3 +214,35 @@ body[data-theme="dark"] .mobile-menu{background:#34304f;color:#c0b5ff}
 @media(max-width:720px){.phase-card{padding:17px}.phase-heading h2{font-size:17px}.phase-task{font-size:14px;gap:11px}.phase-task input{width:22px;height:22px}.phase-heading{gap:8px}.phase-heading .btn{padding:8px 10px;font-size:10px}}
 
 body[data-theme="dark"] .phase-card{background:#22283a;color:var(--ink);border-color:var(--line)}
+
+
+/* Editable project notebook */
+.project-notebook-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:20px 0 14px}
+.project-notebook-tabs button{border:0;background:transparent;color:var(--muted);padding:11px 17px;font-weight:750;border-bottom:3px solid transparent;cursor:pointer}
+.project-notebook-tabs button.active{color:var(--purple);border-bottom-color:var(--purple)}
+.notebook-page{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:24px 25px;min-height:430px;box-shadow:var(--shadow);position:relative}
+.notebook-label{font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--muted);margin-bottom:22px}
+.overview-writing{display:block;width:100%;min-height:350px;resize:vertical;border:0!important;outline:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--line) 36px);background-color:transparent!important;color:var(--ink);font:500 15px/36px inherit;padding:0 4px;border-radius:0!important}
+.overview-writing::placeholder{color:var(--muted);opacity:.8}
+.phases-notepad{background-color:var(--card,#fff);background-image:linear-gradient(to right,transparent 0,transparent 43px,#edb9c2 44px,transparent 45px),repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--line) 40px);padding:24px 25px 28px 62px}
+.notepad-phase{padding:0 0 22px;margin:0 0 22px;border-bottom:1px dashed var(--line)}
+.notepad-phase-title{display:flex;align-items:center;gap:8px;min-height:42px;margin-bottom:7px}
+.phase-number{font-weight:800;color:var(--purple);font-size:16px;flex:none}
+.phase-title-input,.notepad-task-name{width:100%;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;border-radius:0!important;padding:5px 2px!important;font:700 16px/30px inherit}
+.phase-title-input::placeholder,.notepad-task-name::placeholder{color:var(--muted);opacity:.75}
+.notepad-task-list{display:grid;gap:2px}
+.notepad-task{display:flex;align-items:center;gap:12px;min-height:39px}
+.notepad-circle{appearance:none;width:19px;height:19px;flex:none;border:1.7px solid #9296a8;border-radius:50%;background:transparent;margin:0;display:grid;place-items:center;cursor:pointer}
+.notepad-circle:checked{background:var(--purple);border-color:var(--purple)}
+.notepad-circle:checked:after{content:'✓';color:white;font-size:12px;font-weight:800}
+.notepad-task-name{font-size:14px;font-weight:500;line-height:28px}
+.notepad-task.is-done .notepad-task-name{text-decoration:line-through;color:var(--muted)!important}
+.notepad-delete-task{border:0;background:transparent;color:var(--muted);font-size:19px;padding:3px 8px;opacity:.5}
+.notepad-delete-task:hover{opacity:1}
+.notepad-add-task,.notepad-add-phase{border:0;background:transparent;color:var(--purple);font-size:12px;font-weight:750;padding:9px 0;cursor:pointer}
+.notepad-add-task{margin-left:29px}
+.notepad-add-phase{display:block;width:100%;text-align:left;border-top:1px dashed var(--line);padding-top:18px;font-size:13px}
+body[data-theme="dark"] .notebook-page{background-color:#22283a;color:var(--ink)}
+body[data-theme="dark"] .phases-notepad{background-image:linear-gradient(to right,transparent 0,transparent 43px,#68434f 44px,transparent 45px),repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#343b52 40px)}
+body[data-theme="dark"] .overview-writing{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#343b52 36px)}
+@media(max-width:720px){.notebook-page{padding:19px 16px;min-height:390px}.phases-notepad{padding:19px 13px 23px 48px;background-image:linear-gradient(to right,transparent 0,transparent 33px,#edb9c2 34px,transparent 35px),repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--line) 40px)}.phase-title-input{font-size:14px}.notepad-task-name{font-size:13px}.notepad-task{gap:9px}.project-notebook-tabs button{padding:10px 14px}}
