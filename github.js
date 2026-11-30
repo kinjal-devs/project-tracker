@@ -12,7 +12,7 @@
   function getClient() {
     const key = localStorage.getItem(KEY);
     if (!key || !window.supabase?.createClient) return null;
-    if (!client) client = window.supabase.createClient(SUPABASE_URL, key);
+    if (!client) client = window.supabase.createClient(SUPABASE_URL, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'pkce' } });
     return client;
   }
   function panel() {
@@ -211,5 +211,5 @@
       if (current) current.textContent = 'GitHub returned without a session. No authorization code was received; check the GitHub OAuth app callback URL and Supabase provider settings.';
     }
   }
-  finishOAuthReturn();
+  finishOAuthReturn().catch(error => { const status = document.querySelector('#githubStatus'); if (status) status.textContent = 'OAuth callback error: ' + (error?.message || String(error)); });
 })();
