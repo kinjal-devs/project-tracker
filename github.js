@@ -168,21 +168,47 @@
     }
     const c = getClient();
     if (!c) {
-      if (status) status.textContent = 'Returned from GitHub, but the Supabase client could not start.';
+      if (status) status.textContent = 'Supabase client could not start. Check the saved publishable key and reload.';
       return;
     }
+    // Complete the PKCE exchange explicitly. This avoids depending on the
+    // browser SDK's automatic URL detection after a static-site redirect.
+    const code = params.get('code');
+    if (code) {
+      const { error: exchangeError } = await c.auth.exchangeCodeForSession(code);
+      if (exchangeError) {
+        const message = 'GitHub sign-in callback failed: ' + exchangeError.message;
+        const current = document.querySelector('#githubStatus');
+        if (current) current.textContent = message;
+        toast(message);
+        return;
+      }
+    } else if (hash.get('access_token') && hash.get('refresh_token')) {
+      const { error: tokenError } = await c.auth.setSession({
+        access_token: hash.get('access_token'),
+        refresh_token: hash.get('refresh_token')
+      });
+      if (tokenError) {
+        const message = 'GitHub session could not be saved: ' + tokenError.message;
+        const current = document.querySelector('#githubStatus');
+        if (current) current.textContent = message;
+        toast(message);
+        return;
+      }
+    }
     const { data: sessionData, error: sessionError } = await c.auth.getSession();
+    const current = document.querySelector('#githubStatus');
     if (sessionError) {
-      if (status) status.textContent = 'Sign-in callback error: ' + sessionError.message;
+      if (current) current.textContent = 'Sign-in callback error: ' + sessionError.message;
       toast(sessionError.message);
       return;
     }
     if (sessionData.session) {
-      if (status) status.textContent = 'GitHub sign-in successful. Loading repositories…';
-      await refresh();
+      if (current) current.textContent = 'GitHub sign-in successful. Loading repositories…';
       history.replaceState({}, document.title, location.pathname);
+      await refresh();
     } else {
-      if (status) status.textContent = 'Returned from GitHub, but no sign-in session was created. Check the OAuth provider settings.';
+      if (current) current.textContent = 'GitHub returned without a session. No authorization code was received; check the GitHub OAuth app callback URL and Supabase provider settings.';
     }
   }
   finishOAuthReturn();
