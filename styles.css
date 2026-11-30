@@ -52,3 +52,42 @@ body[data-theme="ocean"]{--bg:#edf7fb;--purple:#2785a5;--purple2:#dff2f8;--line:
 body[data-theme="forest"]{--bg:#f0f7f0;--purple:#438b66;--purple2:#e0f0e5;--line:#deeadf;--ink:#263b2d;--muted:#7d9181}
 body[data-theme="lavender"] .sidebar,body[data-theme="lavender"] .topbar,body[data-theme="lavender"] .stat,body[data-theme="lavender"] .panel,body[data-theme="lavender"] .project-card,body[data-theme="lavender"] .task-row,body[data-theme="lavender"] .note-card,body[data-theme="lavender"] .goal-card,body[data-theme="lavender"] .setting-card,body[data-theme="lavender"] .more-item,body[data-theme="ocean"] .sidebar,body[data-theme="ocean"] .topbar,body[data-theme="ocean"] .stat,body[data-theme="ocean"] .panel,body[data-theme="ocean"] .project-card,body[data-theme="ocean"] .task-row,body[data-theme="ocean"] .note-card,body[data-theme="ocean"] .goal-card,body[data-theme="ocean"] .setting-card,body[data-theme="ocean"] .more-item,body[data-theme="forest"] .sidebar,body[data-theme="forest"] .topbar,body[data-theme="forest"] .stat,body[data-theme="forest"] .panel,body[data-theme="forest"] .project-card,body[data-theme="forest"] .task-row,body[data-theme="forest"] .note-card,body[data-theme="forest"] .goal-card,body[data-theme="forest"] .setting-card,body[data-theme="forest"] .more-item{background:#fff}
 .theme-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px}.theme-choice{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 5px;display:grid;gap:8px;justify-items:center;font-size:10px;font-weight:700}.theme-choice.active{outline:2px solid var(--purple);border-color:var(--purple)}.theme-swatch{width:35px;height:35px;border-radius:11px;border:1px solid #0001;display:block}.theme-choice small{font-size:10px}@media(max-width:720px){.theme-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Polished create-project pop-up */
+.project-modal .project-form-intro{display:flex;align-items:center;gap:12px;padding:13px;margin:0 0 17px;background:#f7f5ff;border:1px solid #eeebff;border-radius:13px}
+.project-form-icon{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:12px;background:#e8e3ff;color:#7567df;font-size:21px}
+.project-form-intro strong,.project-form-intro small{display:block}
+.project-form-intro strong{font-size:12px;color:#33364c}
+.project-form-intro small{font-size:10px;color:#898ba0;margin-top:4px}
+.project-modal .form-grid{gap:13px}
+.project-modal .field{gap:7px}
+.project-modal .field label{font-size:11px;color:#5f6378}
+.project-modal .field input,.project-modal .field textarea,.project-modal .field select{border-radius:11px;padding:12px;font-size:12px;background:#fafaff}
+.project-modal .field textarea{min-height:76px}
+.optional-label{font-weight:500;color:#a0a2b1;font-size:9px;margin-left:4px}
+.project-colours{display:flex;gap:9px;flex-wrap:wrap}
+.colour-choice{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer}
+.colour-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.colour-choice.selected{border-color:var(--purple);background:#f7f5ff;box-shadow:0 0 0 1px var(--purple)}
+.colour-choice small{font-size:10px;font-weight:700;color:#666a7d}
+.colour-dot{width:16px;height:16px;border-radius:50%;display:block}
+.colour-dot.purple{background:#9385ed}.colour-dot.mint{background:#71c6a6}.colour-dot.peach{background:#f0b16f}.colour-dot.pink{background:#e995a5}
+.project-modal .modal-actions .btn{min-width:110px}
+@media(max-width:720px){
+ .project-modal{max-height:92vh;padding:18px 17px calc(18px + env(safe-area-inset-bottom))}
+ .project-modal .project-form-intro{padding:11px;margin-bottom:14px}
+ .project-modal .form-grid{gap:11px}
+ .project-modal .field input,.project-modal .field textarea,.project-modal .field select{min-height:43px}
+ .project-modal .field textarea{min-height:70px}
+ .project-colours{gap:7px}
+ .colour-choice{padding:8px 9px;flex:1;justify-content:center}
+ .project-modal .modal-actions{gap:9px}
+ .project-modal .modal-actions .btn{flex:1}
+}
+body[data-theme="dark"] .project-modal .project-form-intro{background:#302b50;border-color:#403961}
+body[data-theme="dark"] .project-form-intro strong{color:#edf0fa}
+body[data-theme="dark"] .project-modal .field input,body[data-theme="dark"] .project-modal .field textarea,body[data-theme="dark"] .project-modal .field select{background:#1a2030;color:var(--ink)}
+body[data-theme="dark"] .colour-choice{background:#22283a;border-color:var(--line)}
+body[data-theme="dark"] .colour-choice.selected{background:#34304f;border-color:var(--purple)}
+body[data-theme="dark"] .colour-choice small{color:#d2d5e3}
