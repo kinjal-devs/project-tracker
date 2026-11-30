@@ -188,3 +188,6 @@ body[data-theme="dark"] .theme-choice{background:#1a2030;color:#edf0fa;border-co
 body[data-theme="dark"] .theme-choice.active{border-color:#a99cff}
 body[data-theme="dark"] a{color:#b9adff}
 body[data-theme="dark"] .mobile-menu{background:#34304f;color:#c0b5ff}
+
+/* Add breathing room between the dashboard stats and project panel on mobile */
+@media(max-width:720px){.stats{row-gap:14px;margin-bottom:18px}.stats+.panel{margin-top:0}}
