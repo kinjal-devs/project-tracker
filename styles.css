@@ -91,3 +91,100 @@ body[data-theme="dark"] .project-modal .field input,body[data-theme="dark"] .pro
 body[data-theme="dark"] .colour-choice{background:#22283a;border-color:var(--line)}
 body[data-theme="dark"] .colour-choice.selected{background:#34304f;border-color:var(--purple)}
 body[data-theme="dark"] .colour-choice small{color:#d2d5e3}
+
+
+/* Complete dark theme coverage */
+body[data-theme="dark"]{
+  background:#171b2a!important;color:#edf0fa!important;
+  --bg:#171b2a;--ink:#edf0fa;--muted:#a0a7bd;--line:#30364b;
+  --purple:#a99cff;--purple2:#302b50;--shadow:0 10px 30px #0005;
+  color-scheme:dark;
+}
+body[data-theme="dark"] #app,
+body[data-theme="dark"] .main,
+body[data-theme="dark"] .content{background:#171b2a;color:#edf0fa}
+body[data-theme="dark"] .sidebar,
+body[data-theme="dark"] .topbar,
+body[data-theme="dark"] .stat,
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .project-card,
+body[data-theme="dark"] .task-card,
+body[data-theme="dark"] .note-card,
+body[data-theme="dark"] .goal-card,
+body[data-theme="dark"] .setting-card,
+body[data-theme="dark"] .task-row,
+body[data-theme="dark"] .more-item,
+body[data-theme="dark"] .table-wrap,
+body[data-theme="dark"] .modal,
+body[data-theme="dark"] .cal-day,
+body[data-theme="dark"] .storage-card{background:#22283a!important;color:#edf0fa;border-color:#30364b}
+body[data-theme="dark"] .topbar{border-bottom-color:#30364b;box-shadow:none}
+body[data-theme="dark"] .bottom-nav{background:#202638f5!important;border-color:#30364b}
+body[data-theme="dark"] .bottom-nav button{color:#a0a7bd}
+body[data-theme="dark"] .bottom-nav button.active{color:#b9adff}
+body[data-theme="dark"] .bottom-nav button.active span{background:#34304f}
+body[data-theme="dark"] .nav-item{color:#c2c7d8}
+body[data-theme="dark"] .nav-item.active,
+body[data-theme="dark"] .nav-item:hover{background:#34304f;color:#c0b5ff}
+body[data-theme="dark"] .nav-item span,
+body[data-theme="dark"] .muted,
+body[data-theme="dark"] .small,
+body[data-theme="dark"] .subhead,
+body[data-theme="dark"] .card-meta,
+body[data-theme="dark"] .task-main small,
+body[data-theme="dark"] .setting-card p,
+body[data-theme="dark"] .project-card p,
+body[data-theme="dark"] .note-card p,
+body[data-theme="dark"] .goal-card p{color:#a0a7bd}
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] strong,
+body[data-theme="dark"] label,
+body[data-theme="dark"] .crumb,
+body[data-theme="dark"] .crumb strong{color:#edf0fa}
+body[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select,
+body[data-theme="dark"] .search,
+body[data-theme="dark"] .filter{
+ background:#1a2030!important;color:#edf0fa!important;border-color:#3a425b!important;
+}
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder{color:#8992aa}
+body[data-theme="dark"] button:not(.btn):not(.nav-item):not(.bottom-nav button):not(.theme-choice):not(.colour-choice):not(.close){
+ color:inherit;
+}
+body[data-theme="dark"] .btn.secondary,
+body[data-theme="dark"] .btn.ghost,
+body[data-theme="dark"] .icon-btn,
+body[data-theme="dark"] .close{background:#343b52!important;color:#e5e8f3!important;border-color:#454d66}
+body[data-theme="dark"] .board-col{background:#1c2233!important;border-color:#30364b}
+body[data-theme="dark"] .cal-day.today-cell{background:#302b50!important;border-color:#a99cff}
+body[data-theme="dark"] .cal-event{background:#39345c;color:#d8d0ff}
+body[data-theme="dark"] .data-table th{background:#1b2233!important;color:#c4c9da}
+body[data-theme="dark"] .data-table td{background:#22283a;color:#edf0fa;border-color:#30364b}
+body[data-theme="dark"] .tag{background:#34304f;color:#c7bcff}
+body[data-theme="dark"] .tag.green{background:#203c38;color:#8ed5bd}
+body[data-theme="dark"] .tag.orange{background:#493827;color:#f0c18b}
+body[data-theme="dark"] .tag.gray{background:#343b52;color:#c6ccdc}
+body[data-theme="dark"] .priority{background:#343b52;color:#d5d9e7}
+body[data-theme="dark"] .priority.High{background:#4a303b;color:#ffabb6}
+body[data-theme="dark"] .priority.Medium{background:#493b2c;color:#f0c18b}
+body[data-theme="dark"] .priority.Low{background:#203c38;color:#8ed5bd}
+body[data-theme="dark"] .task-row.done .task-main strong{color:#858da4}
+body[data-theme="dark"] .modal-head,
+body[data-theme="dark"] .modal-actions{background:#22283a!important}
+body[data-theme="dark"] .project-modal .project-form-intro{background:#302b50;border-color:#403961}
+body[data-theme="dark"] .project-form-intro strong,
+body[data-theme="dark"] .project-modal .field label{color:#edf0fa}
+body[data-theme="dark"] .project-modal .field input,
+body[data-theme="dark"] .project-modal .field textarea,
+body[data-theme="dark"] .project-modal .field select{background:#1a2030!important;color:#edf0fa!important}
+body[data-theme="dark"] .colour-choice{background:#22283a;color:#edf0fa;border-color:#3a425b}
+body[data-theme="dark"] .colour-choice.selected{background:#34304f;border-color:#a99cff}
+body[data-theme="dark"] .colour-choice small{color:#d2d5e3}
+body[data-theme="dark"] .theme-choice{background:#1a2030;color:#edf0fa;border-color:#3a425b}
+body[data-theme="dark"] .theme-choice.active{border-color:#a99cff}
+body[data-theme="dark"] a{color:#b9adff}
+body[data-theme="dark"] .mobile-menu{background:#34304f;color:#c0b5ff}
