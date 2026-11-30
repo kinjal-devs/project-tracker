@@ -222,13 +222,13 @@ body[data-theme="dark"] .phase-card{background:#22283a;color:var(--ink);border-c
 .project-notebook-tabs button.active{color:var(--purple);border-bottom-color:var(--purple)}
 .notebook-page{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:24px 25px;min-height:430px;box-shadow:var(--shadow);position:relative}
 .notebook-label{font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--muted);margin-bottom:22px}
-.overview-writing{display:block;width:100%;min-height:350px;resize:vertical;border:0!important;outline:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--line) 36px);background-color:transparent!important;color:var(--ink);font:500 15px/36px inherit;padding:0 4px;border-radius:0!important}
+.overview-writing{display:block;width:100%;min-height:350px;resize:vertical;border:0!important;outline:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--line) 36px);background-color:transparent!important;color:var(--ink);font-family:inherit;font-size:15px;font-weight:500;line-height:36px;padding:0 4px;border-radius:0!important}
 .overview-writing::placeholder{color:var(--muted);opacity:.8}
 .phases-notepad{background-color:var(--card,#fff);background-image:linear-gradient(to right,transparent 0,transparent 43px,#edb9c2 44px,transparent 45px),repeating-linear-gradient(to bottom,transparent 0,transparent 39px,var(--line) 40px);padding:24px 25px 28px 62px}
 .notepad-phase{padding:0 0 22px;margin:0 0 22px;border-bottom:1px dashed var(--line)}
 .notepad-phase-title{display:flex;align-items:center;gap:8px;min-height:42px;margin-bottom:7px}
 .phase-number{font-weight:800;color:var(--purple);font-size:16px;flex:none}
-.phase-title-input,.notepad-task-name{width:100%;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;border-radius:0!important;padding:5px 2px!important;font:700 16px/30px inherit}
+.phase-title-input,.notepad-task-name{width:100%;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;border-radius:0!important;padding:5px 2px!important;font-family:inherit;font-size:16px;font-weight:700;line-height:30px}
 .phase-title-input::placeholder,.notepad-task-name::placeholder{color:var(--muted);opacity:.75}
 .notepad-task-list{display:grid;gap:2px}
 .notepad-task{display:flex;align-items:center;gap:12px;min-height:39px}
