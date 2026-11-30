@@ -36,7 +36,27 @@
     if (!content || !content.querySelector('h1')?.textContent.includes('Settings & backup')) return;
     if (content.querySelector('#githubIntegration')) return;
     const card = content.querySelector('.setting-card');
-    if (card) card.insertAdjacentHTML('beforebegin', panel());
+    if (card) {
+      card.insertAdjacentHTML('beforebegin', panel());
+      const integration = content.querySelector('#githubIntegration');
+      integration?.querySelectorAll('[data-github-action]').forEach(button => {
+        button.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          const action = button.dataset.githubAction;
+          if (action === 'connect') connect();
+          if (action === 'refresh') refresh();
+          if (action === 'disconnect') {
+            const c = getClient();
+            if (c) c.auth.signOut();
+            data = { account: null, repositories: [], commits: [] };
+            const status = document.querySelector('#githubStatus');
+            if (status) status.textContent = 'Disconnected';
+            toast('GitHub signed out on this device');
+          }
+        });
+      });
+    }
     restoreSessionStatus();
   }
   async function restoreSessionStatus() {
