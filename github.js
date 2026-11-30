@@ -70,7 +70,7 @@
     const { data: authData, error } = await c.auth.signInWithOAuth({
       provider: 'github',
       options: {
-        redirectTo: 'https://kinjal-devs.github.io/project-tracker/',
+        redirectTo: 'https://kinjal-devs.github.io/project-tracker/?github_connect=1',
         skipBrowserRedirect: true,
         scopes: 'read:user user:email'
       }
@@ -150,4 +150,40 @@
   const observer = new MutationObserver(mount);
   observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
   mount();
+
+  // OAuth returns to the app root. Bring the user straight back to the
+  // integration panel and finish the session/repository handshake automatically.
+  async function finishOAuthReturn() {
+    const params = new URLSearchParams(location.search);
+    if (params.get('github_connect') !== '1') return;
+    document.querySelector('[data-view="settings"]')?.click();
+    const status = document.querySelector('#githubStatus');
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const oauthError = params.get('error_description') || params.get('error') ||
+      hash.get('error_description') || hash.get('error');
+    if (oauthError) {
+      if (status) status.textContent = 'GitHub sign-in failed: ' + oauthError;
+      toast('GitHub sign-in failed: ' + oauthError);
+      return;
+    }
+    const c = getClient();
+    if (!c) {
+      if (status) status.textContent = 'Returned from GitHub, but the Supabase client could not start.';
+      return;
+    }
+    const { data: sessionData, error: sessionError } = await c.auth.getSession();
+    if (sessionError) {
+      if (status) status.textContent = 'Sign-in callback error: ' + sessionError.message;
+      toast(sessionError.message);
+      return;
+    }
+    if (sessionData.session) {
+      if (status) status.textContent = 'GitHub sign-in successful. Loading repositories…';
+      await refresh();
+      history.replaceState({}, document.title, location.pathname);
+    } else {
+      if (status) status.textContent = 'Returned from GitHub, but no sign-in session was created. Check the OAuth provider settings.';
+    }
+  }
+  finishOAuthReturn();
 })();
