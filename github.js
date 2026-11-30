@@ -155,7 +155,11 @@
   // integration panel and finish the session/repository handshake automatically.
   async function finishOAuthReturn() {
     const params = new URLSearchParams(location.search);
-    if (params.get('github_connect') !== '1') return;
+    const callbackCode = params.get('code');
+    const callbackError = params.get('error') || params.get('error_description');
+    // Supabase may append the PKCE code while dropping the custom marker
+    // from redirectTo. A code or OAuth error is sufficient to identify return.
+    if (params.get('github_connect') !== '1' && !callbackCode && !callbackError) return;
     document.querySelector('[data-view="settings"]')?.click();
     const status = document.querySelector('#githubStatus');
     const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
@@ -173,7 +177,7 @@
     }
     // Complete the PKCE exchange explicitly. This avoids depending on the
     // browser SDK's automatic URL detection after a static-site redirect.
-    const code = params.get('code');
+    const code = callbackCode;
     if (code) {
       const { error: exchangeError } = await c.auth.exchangeCodeForSession(code);
       if (exchangeError) {
