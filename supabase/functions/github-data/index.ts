@@ -29,7 +29,7 @@ function derTlv(tag: number, value: Uint8Array): Uint8Array {
   return new Uint8Array([tag, ...derLength(value.length), ...value]);
 }
 function pkcs1ToPkcs8(pem: string): string {
-  const base64 = pem.replace(/-----BEGIN RSA PRIVATE KEY-----|-----END RSA PRIVATE KEY-----|\\s/g, "");
+  const base64 = pem.replace(/-----BEGIN RSA PRIVATE KEY-----|-----END RSA PRIVATE KEY-----|\s/g, "");
   const binary = atob(base64);
   const pkcs1 = Uint8Array.from(binary, c => c.charCodeAt(0));
   const version = Uint8Array.of(0x02, 0x01, 0x00);
@@ -40,7 +40,7 @@ function pkcs1ToPkcs8(pem: string): string {
   let encoded = "";
   for (const byte of wrapped) encoded += String.fromCharCode(byte);
   const lines = btoa(encoded).match(/.{1,64}/g) || [];
-  return "-----BEGIN PRIVATE KEY-----\\n" + lines.join("\\n") + "\\n-----END PRIVATE KEY-----";
+  return "-----BEGIN PRIVATE KEY-----\n" + lines.join("\n") + "\n-----END PRIVATE KEY-----";
 }
 async function appJwt(appId: string, pem: string) {
   const normalizedPem = pem.includes("BEGIN RSA PRIVATE KEY") ? pkcs1ToPkcs8(pem) : pem;
