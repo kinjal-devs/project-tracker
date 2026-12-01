@@ -57,8 +57,8 @@
     localStorage.setItem(KEY, key);
     client = null;
     if (!window.supabase?.createClient) return toast('Supabase library did not load. Reload the page and try again.');
-    if (button) { button.disabled = true; button.textContent = 'Opening GitHub…'; }
-    if (status) status.textContent = 'Preparing secure GitHub sign-in…';
+    if (button) { button.disabled = true; button.textContent = 'Preparing GitHub…'; }
+    if (status) status.textContent = 'Contacting Supabase securely…';
     try {
       const c = getClient();
       if (!c) throw new Error('Supabase client did not initialize. Check the saved publishable key.');
@@ -72,9 +72,9 @@
       });
       if (error) throw error;
       if (!authData?.url) throw new Error('Supabase did not return a GitHub authorization URL.');
-      if (status) status.textContent = 'Opening GitHub authorization…';
-      // Explicit same-tab navigation is reliable in mobile browsers and installed PWAs.
-      window.location.href = authData.url;
+      if (status) status.innerHTML = 'Supabase is ready. <a class="btn" style="display:inline-block;margin:8px 0" href="' +
+        esc(authData.url) + '" target="_self" rel="noopener">Continue to GitHub authorization</a><br><small>If the page does not move automatically, tap the button above.</small>';
+      if (button) { button.disabled = false; button.textContent = 'Connect GitHub'; }
     } catch (error) {
       const message = 'Could not start GitHub sign-in: ' + (error?.message || String(error));
       if (status) status.textContent = message;
