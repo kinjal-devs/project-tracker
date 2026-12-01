@@ -77,8 +77,13 @@
         headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify({ action: 'device_code' })
       });
-      const device = await response.json();
-      if (!response.ok || device.error || !device.device_code) throw new Error(device.error_description || device.error || 'GitHub did not issue a device code.');
+      const rawDevice = await response.text();
+      let device = {};
+      try { device = JSON.parse(rawDevice); } catch (_) {}
+      if (!response.ok || device.error || !device.device_code) {
+        const detail = device.error_description || device.error || rawDevice.slice(0, 240) || 'Empty response';
+        throw new Error('Device-code request returned HTTP ' + response.status + ': ' + detail);
+      }
       const verifyLink = '<a class="btn" style="display:inline-block;margin:8px 0" href="' + VERIFY_URL + '" target="_blank" rel="noopener">Open GitHub device activation</a>';
       if (status) status.innerHTML = '<strong>Your GitHub code: <span style="font-size:1.25em;letter-spacing:.12em">' + esc(device.user_code) + '</span></strong><br>' + verifyLink + '<br><small>Enter this code on GitHub, approve Project Tracker, then return here. Keep this page open.</small>';
       if (button) { button.disabled = true; button.textContent = 'Waiting for approval…'; }
