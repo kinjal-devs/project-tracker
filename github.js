@@ -81,9 +81,10 @@
         const detail = device.error_description || device.error || rawDevice.slice(0, 240) || 'Empty response';
         throw new Error('Device-code request returned HTTP ' + response.status + ': ' + detail);
       }
+      const trackerPin = String(Math.floor(Math.random() * 90) + 10);
       const verifyLink = '<a class="btn" style="display:inline-block;margin:8px 0" href="' + VERIFY_URL + '" target="_blank" rel="noopener">Enter code on GitHub</a>';
       if (authWindow && !authWindow.closed) authWindow.location.href = VERIFY_URL;
-      if (status) status.innerHTML = '<strong>Your GitHub code: <span style="font-size:1.25em;letter-spacing:.12em">' + esc(device.user_code) + '</span></strong><br>' + verifyLink + '<br><small>Enter this code on GitHub, approve Project Tracker, then return here. Keep this page open.</small>';
+      if (status) status.innerHTML = '<strong>Your GitHub authorization code: <span style="font-size:1.25em;letter-spacing:.12em">' + esc(device.user_code) + '</span></strong><br><strong style="display:inline-block;margin-top:10px">Tracker reference PIN: <span style="font-size:1.25em;letter-spacing:.12em">' + trackerPin + '</span></strong><br><small>The GitHub code above is the one you must enter on GitHub. The 2-digit PIN is only a reference shown by Project Tracker; GitHub does not accept this PIN.</small><br>' + verifyLink + '<br><small>Approve Project Tracker on GitHub, then return here. Keep this page open.</small>';
       if (button) { button.disabled = true; button.textContent = 'Waiting for approval…'; }
       let interval = Math.max(5, Number(device.interval) || 5) * 1000;
       const expiresAt = Date.now() + (Number(device.expires_in) || 900) * 1000;
