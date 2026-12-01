@@ -1,0 +1,49 @@
+/* Streak forest world — layered depth, soft light and a quiet path */
+.forest-v2{max-width:760px}
+.forest-v2-top{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 15px}
+.forest-v2-top .forest-logo{background:#244d37;color:#e8f3c8;box-shadow:0 4px 14px #15362422}
+.forest-v2-top .forest-brand{color:#234832}
+.forest-v2-top .forest-brand small{color:#7d9a83}
+.forest-v2 .forest-pills span{background:#f8fbf4;border-color:#e1eadc;color:#365d43}
+.forest-world{height:clamp(470px,68vh,650px);border:1px solid #dce9d8;background:linear-gradient(180deg,#d7e8d9 0%,#b6d3bd 34%,#779c7e 72%,#315f45 100%);border-radius:28px;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 24px 55px #173d2828}
+.forest-world>*{position:absolute}
+.forest-atmosphere{inset:0;background:radial-gradient(ellipse at 70% 13%,#fff8dbcc 0%,#fff3c266 18%,transparent 42%),linear-gradient(180deg,#e4eee0a8 0%,transparent 45%);z-index:0}
+.forest-sunbeam{top:-15%;right:22%;width:38%;height:75%;background:linear-gradient(180deg,#fff8d8aa,transparent);clip-path:polygon(36% 0,62% 0,100% 100%,0 100%);filter:blur(14px);opacity:.55;z-index:1}
+.forest-mountains{inset:16% -12% 42%;background:linear-gradient(145deg,#a8c6ad,#729b83);clip-path:polygon(0 88%,13% 35%,26% 65%,42% 10%,57% 61%,72% 18%,89% 70%,100% 38%,100% 100%,0 100%);opacity:.65;z-index:1}
+.forest-hill{left:-14%;width:128%;border-radius:50%;transform:rotate(-4deg)}
+.hill-back{height:42%;top:37%;background:linear-gradient(180deg,#739d82,#527f68);z-index:2}
+.hill-mid{height:43%;top:49%;left:-28%;width:155%;background:linear-gradient(180deg,#4c795f,#315f48);z-index:3;transform:rotate(5deg)}
+.hill-front{height:44%;top:64%;left:-20%;width:150%;background:linear-gradient(180deg,#315f46,#1f4c37 78%,#173d2b);z-index:5;transform:rotate(-3deg)}
+.forest-tree{position:absolute;width:clamp(55px,16vw,115px);height:clamp(150px,32vw,255px);z-index:4;filter:drop-shadow(0 12px 8px #123a292d);transform-origin:bottom center}
+.forest-tree i,.forest-tree b,.forest-tree em{position:absolute;display:block;left:50%;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:4px}
+.forest-tree i{top:0;width:100%;height:54%;background:linear-gradient(115deg,#2c5946 0%,#47795b 48%,#244b39 100%)}
+.forest-tree b{top:23%;width:82%;height:49%;background:linear-gradient(110deg,#315f49,#578363 48%,#2a523e)}
+.forest-tree em{top:43%;width:65%;height:43%;background:linear-gradient(110deg,#35684d,#628c68 45%,#2d5a43)}
+.forest-tree:after{content:"";position:absolute;bottom:0;left:47%;width:9%;height:18%;background:linear-gradient(90deg,#614d39,#9a7852,#58432f);z-index:-1}
+.tree-a{left:-5%;top:20%;transform:scale(1.05);z-index:3}.tree-b{left:14%;top:26%;transform:scale(.78);z-index:3}.tree-c{right:-5%;top:18%;transform:scale(1.13);z-index:3}.tree-d{right:18%;top:26%;transform:scale(.78);z-index:3}.tree-e{left:-10%;top:45%;transform:scale(.83);z-index:6}.tree-f{right:-9%;top:43%;transform:scale(.9);z-index:6}.tree-g{left:30%;top:33%;transform:scale(.48);z-index:2;opacity:.8}.tree-h{right:30%;top:32%;transform:scale(.52);z-index:2;opacity:.8}
+.forest-path{z-index:6;bottom:-5%;left:37%;width:35%;height:53%;background:linear-gradient(90deg,#b5a17a,#d4c39a 42%,#9c8967);clip-path:polygon(45% 0,61% 0,72% 28%,100% 100%,0 100%,30% 40%);filter:drop-shadow(0 6px 2px #173d281f);opacity:.9}
+.forest-clearing{z-index:7;left:43%;bottom:13%;width:24%;height:25%;border-radius:50%;background:radial-gradient(ellipse,#c3dca5 0%,#7faf83 48%,#44785c 76%,transparent 100%);display:flex;align-items:center;justify-content:center}
+.forest-clearing-glow{position:absolute;inset:0;border-radius:50%;background:#f5e9b45c;filter:blur(12px)}
+.forest-growth-tree{position:relative;width:70px;height:115px;filter:drop-shadow(0 9px 7px #204b322b);animation:forest-sway 5s ease-in-out infinite}
+.tree-crown{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(115deg,#397553,#71a779 48%,#2d6649);border-radius:48% 52% 44% 55%;box-shadow:inset -8px -10px 0 #24543b22}
+.crown-1{width:61px;height:53px;top:4px}.crown-2{width:52px;height:46px;top:29px;left:40%}.crown-3{width:53px;height:49px;top:29px;left:61%}.crown-4{width:42px;height:39px;top:53px}
+.tree-trunk{position:absolute;bottom:0;left:48%;width:10px;height:39px;border-radius:4px;background:linear-gradient(90deg,#6a5036,#aa8054,#60452e)}
+.forest-mist{z-index:8;height:14%;width:150%;left:-25%;background:linear-gradient(90deg,transparent,#dce9d8a0,transparent);filter:blur(12px);border-radius:50%;pointer-events:none}
+.mist-one{top:54%;animation:mist-drift 15s ease-in-out infinite alternate}.mist-two{top:67%;opacity:.45;animation:mist-drift 19s ease-in-out infinite alternate-reverse}
+.forest-firefly{z-index:9;width:5px;height:5px;border-radius:50%;background:#e8efad;box-shadow:0 0 12px 4px #e8efad7c;animation:firefly-glow 3.2s ease-in-out infinite}
+.firefly-1{left:26%;top:49%}.firefly-2{right:24%;top:58%;animation-delay:1s}.firefly-3{left:64%;top:35%;animation-delay:1.8s}.firefly-4{left:42%;top:67%;animation-delay:2.4s}
+.forest-world-label{z-index:10;top:7%;left:7%;color:#284e39;text-shadow:0 1px 10px #fff8d8aa;display:flex;flex-direction:column;gap:4px}
+.forest-world-label small{font-size:9px;letter-spacing:2px;font-weight:900;color:#50765b}
+.forest-world-label strong{font:800 clamp(17px,5vw,23px) Manrope;letter-spacing:-.4px}
+.forest-world-label span{font-size:11px;color:#58785d}
+.forest-world-bottom{z-index:10;left:13px;right:13px;bottom:13px;display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid #ffffff9c;background:#f5f8e9d9;backdrop-filter:blur(12px);border-radius:14px;color:#345e42;font-size:10px;font-weight:800;box-shadow:0 6px 20px #193d2825}
+.forest-v2-progress{border-color:#e1eadc}
+.forest-v2-progress .forest-progress-track{background:#eaf1e5}
+.forest-v2-progress .forest-progress-track i{background:linear-gradient(90deg,#a7ce7b,#3e895b)}
+.forest-v2-shortcuts button{border-color:#e2ebdd;color:#3f6a4b;background:#fff;box-shadow:0 4px 14px #244b320b}
+.forest-v2 .streak-panel{border-color:#e2ebdd}
+@keyframes forest-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes mist-drift{from{transform:translateX(-7%)}to{transform:translateX(8%)}}
+@keyframes firefly-glow{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-9px)}}
+@media(max-width:420px){.forest-world{height:500px}.forest-world-label{top:6%;left:6%}.forest-world-bottom{font-size:9px;padding:9px 10px}.forest-growth-tree{transform:scale(.86)}}
+@media(prefers-reduced-motion:reduce){.forest-growth-tree,.forest-mist,.forest-firefly{animation:none!important}}
