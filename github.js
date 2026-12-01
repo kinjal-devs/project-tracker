@@ -11,6 +11,14 @@
     else alert(message);
   };
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  async function readJson(response, label) {
+    const raw = await response.text();
+    try { return JSON.parse(raw); }
+    catch (_) {
+      const preview = raw.replace(/\\s+/g, ' ').slice(0, 180);
+      throw new Error(label + ' returned a non-JSON page (HTTP ' + response.status + ', ' + (response.headers.get('content-type') || 'unknown content type') + '). ' + preview);
+    }
+  }
   function getClient() {
     const key = SUPABASE_PUBLIC_KEY;
     if (!window.supabase?.createClient) return null;
@@ -93,7 +101,7 @@
           headers: { apikey: key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'device_token', device_code: device.device_code })
         });
-        const tokenData = await tokenResponse.json();
+        const tokenData = await readJson(tokenResponse, 'GitHub authorization check');
         if (tokenData.access_token) {
           sessionStorage.setItem(DEVICE_TOKEN, tokenData.access_token);
           if (status) status.textContent = 'GitHub approved! Loading your repositories…';
@@ -125,8 +133,8 @@
     if (status) status.textContent = 'Loading repositories…';
     try {
       const response = await fetch(SUPABASE_URL + '/functions/v1/github-data', { headers: { apikey: SUPABASE_PUBLIC_KEY, Authorization: 'Bearer ' + accessToken } });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Repository sync failed');
+      const result = await readJson(response, 'Repository sync');
+      if (!response.ok) throw new Error(result.error || result.message || 'Repository sync failed');
       data = result;
       remount();
       const s = document.querySelector('#githubStatus');
@@ -146,8 +154,8 @@
         headers: { apikey: SUPABASE_PUBLIC_KEY, Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'track', repo_id: Number(repoId), is_tracked: checked })
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Could not update repository');
+      const result = await readJson(response, 'Repository preference update');
+      if (!response.ok) throw new Error(result.error || result.message || 'Could not update repository');
       const repo = data.repositories.find(r => String(r.repo_id) === String(repoId));
       if (repo) repo.is_tracked = checked;
       remount();
