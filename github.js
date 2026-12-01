@@ -2,8 +2,6 @@
   const SUPABASE_URL = 'https://eerlifmgwpqrxyrftrsi.supabase.co';
   const SUPABASE_PUBLIC_KEY = 'sb_publishable_Xy0SB2y7K77Rhf9QSaqIMA_uCf5KbH1';
   const DEVICE_TOKEN = 'projectspace-github-device-token';
-  const OAUTH_CLIENT_ID = 'Ov23lizIuocxIrqWCmIq';
-  const VERIFY_URL = 'https://github.com/login/device';
   let client = null;
   let data = { account: null, repositories: [], commits: [] };
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -60,7 +58,7 @@
       if (result.session) status.textContent = 'Signed in with GitHub. Tap Refresh repositories to load your repositories.';
     }
   }
-  async function connect(authWindow) {
+  async function connect() {
     const key = SUPABASE_PUBLIC_KEY;
     const status = document.querySelector('#githubStatus');
     const button = document.querySelector('[data-github-action="connect"]');
@@ -81,10 +79,10 @@
         const detail = device.error_description || device.error || rawDevice.slice(0, 240) || 'Empty response';
         throw new Error('Device-code request returned HTTP ' + response.status + ': ' + detail);
       }
-      const trackerPin = String(Math.floor(Math.random() * 90) + 10);
-      const verifyLink = '<a class="btn" style="display:inline-block;margin:8px 0" href="' + VERIFY_URL + '" target="_blank" rel="noopener">Enter code on GitHub</a>';
-      if (authWindow && !authWindow.closed) authWindow.location.href = VERIFY_URL;
-      if (status) status.innerHTML = '<strong>Your GitHub authorization code: <span style="font-size:1.25em;letter-spacing:.12em">' + esc(device.user_code) + '</span></strong><br><strong style="display:inline-block;margin-top:10px">Tracker reference PIN: <span style="font-size:1.25em;letter-spacing:.12em">' + trackerPin + '</span></strong><br><small>The GitHub code above is the one you must enter on GitHub. The 2-digit PIN is only a reference shown by Project Tracker; GitHub does not accept this PIN.</small><br>' + verifyLink + '<br><small>Approve Project Tracker on GitHub, then return here. Keep this page open.</small>';
+      const verificationUrl = String(device.verification_uri || 'https://github.com/login/device');
+      if (!verificationUrl.startsWith('https://github.com/')) throw new Error('GitHub returned an unexpected verification address. Please try again.');
+      const verifyLink = '<a class="btn" style="display:inline-block;margin:8px 0" href="' + esc(verificationUrl) + '" target="_blank" rel="noopener">Open GitHub authorization</a>';
+      if (status) status.innerHTML = '<strong>Your GitHub authorization code: <span style="font-size:1.35em;letter-spacing:.12em">' + esc(device.user_code) + '</span></strong><br><small>Enter this exact 8-character code on GitHub. GitHub does not support a custom 2-digit code.</small><br>' + verifyLink + '<br><small>Approve Project Tracker on GitHub, then return here. Keep this page open.</small>';
       if (button) { button.disabled = true; button.textContent = 'Waiting for approval…'; }
       let interval = Math.max(5, Number(device.interval) || 5) * 1000;
       const expiresAt = Date.now() + (Number(device.expires_in) || 900) * 1000;
@@ -162,7 +160,7 @@
     event.preventDefault();
     event.stopImmediatePropagation();
     const action = button.dataset.githubAction;
-    if (action === 'connect') { const authWindow = window.open(VERIFY_URL, 'github-device-authorization'); connect(authWindow); }
+    if (action === 'connect') connect();
     else if (action === 'refresh') refresh();
     else if (action === 'disconnect') {
       sessionStorage.removeItem(DEVICE_TOKEN);
