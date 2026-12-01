@@ -4,9 +4,13 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { importPKCS1, importPKCS8, SignJWT } from "npm:jose@5";
 
 const cors = {
-  "Access-Control-Allow-Origin": "https://kinjal-devs.github.io",
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type",
+  // This endpoint is called by the public GitHub Pages frontend.
+  // Authentication is still enforced by the GitHub access token in the handler.
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Max-Age": "86400",
+  "Vary": "Origin",
 };
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { ...cors, "Content-Type": "application/json" },
