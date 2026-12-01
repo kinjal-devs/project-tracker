@@ -1,6 +1,6 @@
 (() => {
   const SUPABASE_URL = 'https://eerlifmgwpqrxyrftrsi.supabase.co';
-  const KEY = 'projectspace-supabase-anon-key';
+  const SUPABASE_PUBLIC_KEY = 'sb_publishable_Xy0SB2y7K77Rhf9QSaqIMA_uCf5KbH1';
   const DEVICE_TOKEN = 'projectspace-github-device-token';
   const OAUTH_CLIENT_ID = 'Ov23lizIuocxIrqWCmIq';
   const VERIFY_URL = 'https://github.com/login/device';
@@ -14,8 +14,8 @@
   };
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   function getClient() {
-    const key = localStorage.getItem(KEY);
-    if (!key || !window.supabase?.createClient) return null;
+    const key = SUPABASE_PUBLIC_KEY;
+    if (!window.supabase?.createClient) return null;
     if (!client) client = window.supabase.createClient(SUPABASE_URL, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'pkce' } });
     return client;
   }
@@ -28,13 +28,11 @@
     return sessionData.session?.access_token || null;
   }
   function panel() {
-    const key = localStorage.getItem(KEY) || '';
     const repos = data.repositories || [];
     const commits = data.commits || [];
     return `<section class="setting-card github-integration" id="githubIntegration">
       <div class="github-panel-head"><div><span class="tag green">Webhook verified</span><h3>GitHub integration</h3><p>Connect your GitHub account, choose which repositories appear here, and view commit activity.</p></div><span class="github-mark">⌘</span></div>
       <div class="github-setup-note"><strong>Secure connection setup</strong><p>Your GitHub App private key stays in Supabase. This connection uses GitHub's device authorization; no GitHub password or client secret is entered here.</p></div>
-      <div class="field"><label for="githubAnonKey">Supabase anon / publishable key</label><input id="githubAnonKey" type="password" autocomplete="off" placeholder="Paste the public key from Supabase" value="${esc(key)}"></div>
       <div class="github-actions"><button type="button" class="btn" data-github-action="connect">Connect GitHub</button><button type="button" class="btn secondary" data-github-action="refresh">↻ Refresh repositories</button><button type="button" class="btn ghost" data-github-action="disconnect">Disconnect</button></div>
       <div class="github-status" id="githubStatus">${sessionStorage.getItem(DEVICE_TOKEN) ? 'GitHub device session saved on this device.' : 'Not connected yet'}</div>
       <div class="github-repo-list">${repos.length ? repos.map(r => `<div class="github-repo-row"><div><strong>${esc(r.full_name)}</strong><small>${r.is_private ? 'Private' : 'Public'} · ${esc(r.default_branch || 'default branch')}</small></div><label class="github-track"><input type="checkbox" data-github-repo="${r.repo_id}" ${r.is_tracked ? 'checked' : ''}><span>Show in tracker</span></label></div>`).join('') : '<p class="muted small">Your repositories will appear here after setup and connection.</p>'}</div>
@@ -63,11 +61,10 @@
     }
   }
   async function connect() {
-    const key = document.querySelector('#githubAnonKey')?.value.trim();
+    const key = SUPABASE_PUBLIC_KEY;
     const status = document.querySelector('#githubStatus');
     const button = document.querySelector('[data-github-action="connect"]');
     if (!key) return toast('Paste your Supabase anon / publishable key first.');
-    localStorage.setItem(KEY, key);
     client = null;
     if (button) { button.disabled = true; button.textContent = 'Preparing code…'; }
     if (status) status.textContent = 'Requesting a one-time GitHub device code…';
@@ -84,7 +81,7 @@
         const detail = device.error_description || device.error || rawDevice.slice(0, 240) || 'Empty response';
         throw new Error('Device-code request returned HTTP ' + response.status + ': ' + detail);
       }
-      const verifyLink = '<a class="btn" style="display:inline-block;margin:8px 0" href="' + VERIFY_URL + '" target="_blank" rel="noopener">Open GitHub device activation</a>';
+      const verifyLink = '<a class="btn" style="display:inline-block;margin:8px 0" href="' + VERIFY_URL + '" target="_blank" rel="noopener">Enter code on GitHub</a>';
       if (status) status.innerHTML = '<strong>Your GitHub code: <span style="font-size:1.25em;letter-spacing:.12em">' + esc(device.user_code) + '</span></strong><br>' + verifyLink + '<br><small>Enter this code on GitHub, approve Project Tracker, then return here. Keep this page open.</small>';
       if (button) { button.disabled = true; button.textContent = 'Waiting for approval…'; }
       let interval = Math.max(5, Number(device.interval) || 5) * 1000;
@@ -120,15 +117,14 @@
     }
   }
   async function refresh() {
-    const key = document.querySelector('#githubAnonKey')?.value.trim();
-    if (key) { localStorage.setItem(KEY, key); client = null; }
-    if (!getClient()) return toast('Add your Supabase anon / publishable key first.');
+    const key = SUPABASE_PUBLIC_KEY;
+    if (!getClient()) return toast('Connection service is not ready. Please refresh the app.');
     const accessToken = await getAccessToken();
     if (!accessToken) return toast('Connect your GitHub account first.');
     const status = document.querySelector('#githubStatus');
     if (status) status.textContent = 'Loading repositories…';
     try {
-      const response = await fetch(SUPABASE_URL + '/functions/v1/github-data', { headers: { apikey: localStorage.getItem(KEY), Authorization: 'Bearer ' + accessToken } });
+      const response = await fetch(SUPABASE_URL + '/functions/v1/github-data', { headers: { apikey: SUPABASE_PUBLIC_KEY, Authorization: 'Bearer ' + accessToken } });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Repository sync failed');
       data = result;
@@ -147,7 +143,7 @@
     try {
       const response = await fetch(SUPABASE_URL + '/functions/v1/github-data', {
         method: 'POST',
-        headers: { apikey: localStorage.getItem(KEY), Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
+        headers: { apikey: SUPABASE_PUBLIC_KEY, Authorization: 'Bearer ' + accessToken, 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'track', repo_id: Number(repoId), is_tracked: checked })
       });
       const result = await response.json();
