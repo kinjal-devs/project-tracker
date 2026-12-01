@@ -82,7 +82,6 @@
             <path d="M173 405L194 414L194 420L173 411Z" fill="#ad8062"/><path d="M177 411L177 420M191 417L191 426" stroke="#8b654e" stroke-width="3"/>
             <g transform="translate(277 444)"><path d="M0 9L10 0L32 0L42 9L42 19L0 19Z" fill="#ef9d91" stroke="#c77e79" stroke-width="2"/><path d="M13 2L29 2L35 9L8 9Z" fill="#d9f0e8"/><circle cx="9" cy="20" r="5" fill="#667b79"/><circle cx="34" cy="20" r="5" fill="#667b79"/></g>
           </svg>
-          <div class="forest-scene-caption town-caption"><span class="scene-sparkle">⌂</span><div><strong>${districts[level-1]}</strong><small>Your town is growing, one little step at a time.</small></div></div>
           <div class="forest-growth town-growth"><span>TOWN LEVEL</span><strong>${level} / 6 districts</strong><i>${progress}% to next</i></div>
         </section>
         <section class="forest-progress town-progress"><div class="forest-progress-head"><div><small>TODAY IN YOUR TOWN</small><strong>${done} of ${total} habits completed</strong></div><span>🏡</span></div><div class="forest-progress-track"><i style="width:${total?Math.round(done/total*100):0}%"></i></div><div class="forest-progress-stats"><span>✨ ${tracked} tracked actions</span><span>🏘️ ${db.projects.length} projects</span></div></section>
