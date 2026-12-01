@@ -1,0 +1,6 @@
+{
+  "appId": "com.kinjaldevs.projecttracker",
+  "appName": "Project Tracker",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
