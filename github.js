@@ -74,7 +74,7 @@
     try {
       const response = await fetch(SUPABASE_URL + '/functions/v1/github-data', {
         method: 'POST',
-        headers: { apikey: key, 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify({ action: 'device_code' })
       });
       const device = await response.json();
@@ -88,7 +88,7 @@
         await wait(interval);
         const tokenResponse = await fetch(SUPABASE_URL + '/functions/v1/github-data', {
           method: 'POST',
-          headers: { apikey: key, 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify({ action: 'device_token', device_code: device.device_code })
         });
         const tokenData = await tokenResponse.json();
