@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8fc">
-<meta name="description" content="A personal home for all your projects, tasks, notes and goals.">
+<meta name="description" content="Streak — habits, tasks, projects and a garden that grows with you.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css?v=16">
-<title>Project Tracker</title>
+<title>Streak — your little steps, growing</title>
 </head>
 <body>
 <div id="app">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#" data-view="overview"><span class="brand-mark">✦</span><span>Project<span class="brand-light">space</span><small>YOUR PERSONAL HQ</small></span></a>
+    <a class="brand" href="#" data-view="overview"><span class="brand-mark">✦</span><span>Streak<small>GROW A LITTLE EVERY DAY</small></span></a>
     <div class="workspace-label">WORKSPACE</div>
     <nav class="nav">
-      <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-item active" data-view="streak"><span>✿</span> Streak home</button>
+      <button class="nav-item" data-view="habits"><span>🌱</span> Habits</button>
       <button class="nav-item" data-view="projects"><span>▦</span> All projects <b id="projectNavCount">0</b></button>
       <button class="nav-item" data-view="tasks"><span>☷</span> My tasks</button>
       <button class="nav-item" data-view="calendar"><span>▦</span> Calendar</button>
@@ -34,13 +35,14 @@
   <main class="main">
     <header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button><div class="crumb" id="crumb">Workspace / <strong>Overview</strong></div><div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" id="quickAdd" title="Quick add">＋</button><div class="avatar small-avatar">K</div></div></header>
     <section class="content" id="content"></section>
-    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation"><button data-view="overview"><span>⌂</span><small>Home</small></button><button data-view="projects"><span>▦</span><small>Projects</small></button><button data-view="tasks"><span>☷</span><small>Tasks</small></button><button data-view="more"><span>•••</span><small>More</small></button></nav>
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation"><button data-view="streak"><span>⌂</span><small>Streak</small></button><button data-view="projects"><span>▦</span><small>Projects</small></button><button data-view="tasks"><span>☷</span><small>Tasks</small></button><button data-view="more"><span>•••</span><small>More</small></button></nav>
   </main>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 <script src="./app.js?v=18"></script>
+<script src="./streak.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./github.js?v=24"></script>
 </body>
