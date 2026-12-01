@@ -91,14 +91,14 @@
     }
     if(e.target.matches('[data-task-done]')){
       const id=e.target.dataset.taskDone,t=db.tasks.find(x=>x.id===id);
-      if(t)record('task:'+id+':'+localDay(),'tasks',t.title,e.target.checked);
+      if(t){record('task:'+id+':'+localDay(),'tasks',t.title,e.target.checked);render();}
     }
     if(e.target.matches('[data-phase-task]')){
       const id=e.target.dataset.phaseTask;
       const p=db.projects.find(x=>(x.phases||[]).some(ph=>(ph.tasks||[]).some(t=>t.id===id)));
       const ph=p&&(p.phases||[]).find(ph=>(ph.tasks||[]).some(t=>t.id===id));
       const t=ph&&(ph.tasks||[]).find(x=>x.id===id);
-      if(t)record('phase:'+id+':'+localDay(),'projects',t.name,e.target.checked);
+      if(t){record('phase:'+id+':'+localDay(),'projects',t.name,e.target.checked);render();}
     }
   });
   view='streak';
