@@ -47,6 +47,9 @@
   function home(){
     const done=db.habits.filter(h=>!h.archived&&habitDone(h)).length,total=db.habits.filter(h=>!h.archived).length;
     const tracked=filtered().length;
+    const gardenPlants=['🌱','🌿','🌼','🌷','🌳'];
+    const grownCount=Math.min(gardenPlants.length,1+Math.floor(tracked/3));
+    const grownPlants=gardenPlants.slice(0,grownCount).join('');
     return `
       <div class="forest-home">
         <header class="forest-top">
@@ -63,7 +66,7 @@
           <div class="forest-buddy">🐇</div><div class="forest-butterfly">🦋</div>
           <div class="forest-message"><span>🌿</span><div><strong>Your little corner of the world</strong><small>Every completed step helps it bloom.</small></div></div>
           <div class="forest-ground"></div>
-          <div class="forest-sprouts"><span>🌱</span><span>🌿</span><span>🌼</span><span>🌷</span><span>🌱</span></div>
+          <div class="forest-sprouts">${grownPlants}</div>
         </section>
         <section class="forest-progress">
           <div class="forest-progress-head"><div><small>TODAY IN YOUR GARDEN</small><strong>${done} of ${total} habits done</strong></div><span>✨</span></div>
@@ -101,6 +104,7 @@
       return;
     }
     baseRender();
+    $('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
   };
   document.addEventListener('click',e=>{
     const action=e.target.closest('[data-streak-action]');
