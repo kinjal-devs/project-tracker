@@ -31,14 +31,23 @@ Deno.serve(async req => {
   const privateKey = Deno.env.get("GITHUB_APP_PRIVATE_KEY");
   if (!privateKey) return json({ error: "GitHub App private key is not configured in Supabase yet." }, 503);
   const auth = req.headers.get("authorization") || "";
-  const accessToken = auth.replace(/^Bearer\s+/i, "");
-  if (!accessToken) return json({ error: "Please sign in with GitHub first." }, 401);
+  const accessToken = auth.replace(/^Bearer\\s+/i, "");
+  if (!accessToken) return json({ error: "Please connect your GitHub account first." }, 401);
   const db = createClient(url, serviceKey, { auth: { persistSession: false } });
-  const { data: userData, error: userError } = await db.auth.getUser(accessToken);
-  if (userError || !userData.user) return json({ error: "Your sign-in session is invalid. Please reconnect GitHub." }, 401);
-  const meta = userData.user.user_metadata || {};
-  const login = String(meta.user_name || meta.preferred_username || meta.login || "").toLowerCase();
-  if (!login) return json({ error: "Could not identify your GitHub username from the sign-in." }, 403);
+  let login = "";
+  const { data: userData } = await db.auth.getUser(accessToken);
+  if (userData?.user) {
+    const meta = userData.user.user_metadata || {};
+    login = String(meta.user_name || meta.preferred_username || meta.login || "").toLowerCase();
+  } else {
+    const ghUserRes = await fetch("https://api.github.com/user", {
+      headers: { Authorization: "Bearer " + accessToken, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    });
+    if (!ghUserRes.ok) return json({ error: "GitHub authorization token is invalid. Please reconnect." }, 401);
+    const ghUser = await ghUserRes.json();
+    login = String(ghUser.login || "").toLowerCase();
+  }
+  if (!login) return json({ error: "Could not identify your GitHub username." }, 403);
   const { data: install, error: installError } = await db.from("github_installations").select("installation_id,account_login").ilike("account_login", login).maybeSingle();
   if (installError || !install) return json({ error: "No GitHub App installation was found for @" + login + ". Check that the app is installed on this account." }, 404);
   const jwt = await appJwt("5994777", privateKey);
