@@ -52,36 +52,35 @@
   async function connect() {
     const key = document.querySelector('#githubAnonKey')?.value.trim();
     const status = document.querySelector('#githubStatus');
+    const button = document.querySelector('[data-github-action="connect"]');
     if (!key) return toast('Paste your Supabase anon / publishable key first.');
     localStorage.setItem(KEY, key);
     client = null;
     if (!window.supabase?.createClient) return toast('Supabase library did not load. Reload the page and try again.');
-    const button = document.querySelector('[data-github-action="connect"]');
     if (button) { button.disabled = true; button.textContent = 'Opening GitHub…'; }
-    if (status) status.textContent = 'Redirecting securely to GitHub…';
-    // Let supabase-js make the authorization request with the publishable
-    // key in the expected request headers, then navigate to GitHub's URL.
-    const c = getClient();
-    if (!c) {
-      if (status) status.textContent = 'Supabase client did not initialize. Please reload and try again.';
-      if (button) { button.disabled = false; button.textContent = 'Connect GitHub'; }
-      return;
-    }
-    const { data: authData, error } = await c.auth.signInWithOAuth({
-      provider: 'github',
-      options: {
-        redirectTo: 'https://kinjal-devs.github.io/project-tracker/?github_connect=1',
-        scopes: 'read:user user:email'
-      }
-    });
-    if (error || !authData?.url) {
-      const message = error?.message || 'Supabase did not return a GitHub authorization URL.';
+    if (status) status.textContent = 'Preparing secure GitHub sign-in…';
+    try {
+      const c = getClient();
+      if (!c) throw new Error('Supabase client did not initialize. Check the saved publishable key.');
+      const { data: authData, error } = await c.auth.signInWithOAuth({
+        provider: 'github',
+        options: {
+          redirectTo: 'https://kinjal-devs.github.io/project-tracker/?github_connect=1',
+          skipBrowserRedirect: true,
+          scopes: 'read:user user:email'
+        }
+      });
+      if (error) throw error;
+      if (!authData?.url) throw new Error('Supabase did not return a GitHub authorization URL.');
+      if (status) status.textContent = 'Opening GitHub authorization…';
+      // Explicit same-tab navigation is reliable in mobile browsers and installed PWAs.
+      window.location.href = authData.url;
+    } catch (error) {
+      const message = 'Could not start GitHub sign-in: ' + (error?.message || String(error));
       if (status) status.textContent = message;
       if (button) { button.disabled = false; button.textContent = 'Connect GitHub'; }
       toast(message);
-      return;
     }
-    // Supabase JS performs the same-window redirect itself when skipBrowserRedirect is false.
   }
   async function refresh() {
     const key = document.querySelector('#githubAnonKey')?.value.trim();
