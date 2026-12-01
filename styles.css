@@ -369,3 +369,12 @@ body[data-theme="dark"] .github-setup-note{background:#1a2030;border-color:#3a42
 .streak-home-active .streak-source-options label{background:#f5faf2}
 @media(min-width:721px){.forest-home{max-width:620px}.streak-home-active .content{padding-top:22px}.streak-scene{height:480px}}
 @media(max-width:420px){.forest-scene{height:430px}.forest-cottage{right:8%;transform:scale(.9);transform-origin:top right}.forest-message{top:49%}.forest-shortcuts{gap:6px}.forest-shortcuts button{min-height:70px}.forest-brand strong{font-size:22px}.forest-pills span{padding:7px 9px}}
+
+/* Streak illustrated storybook garden */
+.forest-scene{height:clamp(450px,66vh,620px);border-radius:28px;background:#a8d9ce;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 18px 38px #315d3524}
+.garden-art{display:block;width:100%;height:100%;object-fit:cover}
+.forest-scene-caption{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(78%,300px);display:flex;align-items:center;gap:11px;padding:13px 15px;background:#fff9e9ed;border:1px solid #fff;border-radius:17px;box-shadow:0 8px 20px #315d3425;color:#345e3f;backdrop-filter:blur(5px)}
+.forest-scene-caption strong{display:block;font:800 12px Manrope}.forest-scene-caption small{display:block;font-size:10px;color:#719079;margin-top:3px}.scene-sparkle{font-size:25px;color:#79a96a}
+.forest-growth{position:absolute;left:16px;right:16px;bottom:15px;display:flex;align-items:center;gap:8px;padding:11px 13px;background:#f8f5e8ef;border:1px solid #fff;border-radius:14px;color:#41694a;box-shadow:0 5px 15px #315d3420}
+.forest-growth span{font-size:9px;font-weight:800;letter-spacing:1px;color:#87a17e}.forest-growth strong{font:800 12px Manrope}.forest-growth i{font-style:normal;font-size:10px;color:#789477;margin-left:auto}
+@media(max-width:420px){.forest-scene{height:470px}.forest-scene-caption{top:48%;width:82%}.forest-growth{left:10px;right:10px;bottom:10px;padding:9px}.forest-growth i{font-size:9px}}
