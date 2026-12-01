@@ -378,3 +378,11 @@ body[data-theme="dark"] .github-setup-note{background:#1a2030;border-color:#3a42
 .forest-growth{position:absolute;left:16px;right:16px;bottom:15px;display:flex;align-items:center;gap:8px;padding:11px 13px;background:#f8f5e8ef;border:1px solid #fff;border-radius:14px;color:#41694a;box-shadow:0 5px 15px #315d3420}
 .forest-growth span{font-size:9px;font-weight:800;letter-spacing:1px;color:#87a17e}.forest-growth strong{font:800 12px Manrope}.forest-growth i{font-style:normal;font-size:10px;color:#789477;margin-left:auto}
 @media(max-width:420px){.forest-scene{height:470px}.forest-scene-caption{top:48%;width:82%}.forest-growth{left:10px;right:10px;bottom:10px;padding:9px}.forest-growth i{font-size:9px}}
+
+/* 3D isometric garden diorama */
+.forest-scene{perspective:1100px;background:linear-gradient(180deg,#a9ded7,#e8edc9);overflow:hidden}
+.garden-art{transform:translateZ(0);filter:drop-shadow(0 22px 16px #315d3526);animation:diorama-arrive .9s cubic-bezier(.2,.75,.2,1) both}
+@keyframes diorama-arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.forest-scene-caption{top:52%;box-shadow:0 10px 24px #315d3430}
+.forest-growth{background:#fffaf0f2;box-shadow:0 8px 20px #315d3528}
+@media(hover:hover){.garden-art{transition:filter .35s,transform .35s}.forest-scene:hover .garden-art{filter:drop-shadow(0 28px 18px #315d3538);transform:translateY(-3px)}}
