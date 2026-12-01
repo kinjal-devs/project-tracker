@@ -72,10 +72,10 @@
     if (button) { button.disabled = true; button.textContent = 'Preparing code…'; }
     if (status) status.textContent = 'Requesting a one-time GitHub device code…';
     try {
-      const response = await fetch('https://github.com/login/device/code', {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/github-data', {
         method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ client_id: OAUTH_CLIENT_ID, scope: 'read:user' })
+        headers: { apikey: key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'device_code' })
       });
       const device = await response.json();
       if (!response.ok || device.error || !device.device_code) throw new Error(device.error_description || device.error || 'GitHub did not issue a device code.');
@@ -86,14 +86,10 @@
       const expiresAt = Date.now() + (Number(device.expires_in) || 900) * 1000;
       while (Date.now() < expiresAt) {
         await wait(interval);
-        const tokenResponse = await fetch('https://github.com/login/oauth/access_token', {
+        const tokenResponse = await fetch(SUPABASE_URL + '/functions/v1/github-data', {
           method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            client_id: OAUTH_CLIENT_ID,
-            device_code: device.device_code,
-            grant_type: 'urn:ietf:params:oauth:grant-type:device_code'
-          })
+          headers: { apikey: key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'device_token', device_code: device.device_code })
         });
         const tokenData = await tokenResponse.json();
         if (tokenData.access_token) {
