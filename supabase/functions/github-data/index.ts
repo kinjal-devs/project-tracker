@@ -31,7 +31,7 @@ Deno.serve(async req => {
   const privateKey = Deno.env.get("GITHUB_APP_PRIVATE_KEY");
   if (!privateKey) return json({ error: "GitHub App private key is not configured in Supabase yet." }, 503);
   const auth = req.headers.get("authorization") || "";
-  const accessToken = auth.replace(/^Bearer\\s+/i, "");
+  const accessToken = auth.replace(/^Bearer\s+/i, "");
   if (!accessToken) return json({ error: "Please connect your GitHub account first." }, 401);
   const db = createClient(url, serviceKey, { auth: { persistSession: false } });
   let login = "";
