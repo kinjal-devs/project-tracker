@@ -1,7 +1,7 @@
 // Authenticated GitHub App data API for Project Tracker.
 // Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GITHUB_APP_PRIVATE_KEY
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { importPKCS1, importPKCS8, SignJWT } from "npm:jose@5";
+import { importPKCS8, SignJWT } from "npm:jose@5";
 
 const cors = {
   // This endpoint is called by the public GitHub Pages frontend.
@@ -15,10 +15,36 @@ const cors = {
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { ...cors, "Content-Type": "application/json" },
 });
+function derLength(length: number): Uint8Array {
+  if (length < 128) return Uint8Array.of(length);
+  const bytes: number[] = [];
+  let n = length;
+  while (n > 0) {
+    bytes.unshift(n & 0xff);
+    n >>>= 8;
+  }
+  return Uint8Array.of(0x80 | bytes.length, ...bytes);
+}
+function derTlv(tag: number, value: Uint8Array): Uint8Array {
+  return new Uint8Array([tag, ...derLength(value.length), ...value]);
+}
+function pkcs1ToPkcs8(pem: string): string {
+  const base64 = pem.replace(/-----BEGIN RSA PRIVATE KEY-----|-----END RSA PRIVATE KEY-----|\\s/g, "");
+  const binary = atob(base64);
+  const pkcs1 = Uint8Array.from(binary, c => c.charCodeAt(0));
+  const version = Uint8Array.of(0x02, 0x01, 0x00);
+  const algorithm = Uint8Array.of(0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00);
+  const privateKey = derTlv(0x04, pkcs1);
+  const body = new Uint8Array([...version, ...algorithm, ...privateKey]);
+  const wrapped = derTlv(0x30, body);
+  let encoded = "";
+  for (const byte of wrapped) encoded += String.fromCharCode(byte);
+  const lines = btoa(encoded).match(/.{1,64}/g) || [];
+  return "-----BEGIN PRIVATE KEY-----\\n" + lines.join("\\n") + "\\n-----END PRIVATE KEY-----";
+}
 async function appJwt(appId: string, pem: string) {
-  const key = pem.includes("BEGIN RSA PRIVATE KEY")
-    ? await importPKCS1(pem, "RS256")
-    : await importPKCS8(pem, "RS256");
+  const normalizedPem = pem.includes("BEGIN RSA PRIVATE KEY") ? pkcs1ToPkcs8(pem) : pem;
+  const key = await importPKCS8(normalizedPem, "RS256");
   const now = Math.floor(Date.now() / 1000);
   return await new SignJWT({})
     .setProtectedHeader({ alg: "RS256", typ: "JWT" })
