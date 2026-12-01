@@ -5,7 +5,7 @@ import { importPKCS1, importPKCS8, SignJWT } from "npm:jose@5";
 
 const cors = {
   "Access-Control-Allow-Origin": "https://kinjal-devs.github.io",
-  "Access-Control-Allow-Headers": "authorization, content-type",
+  "Access-Control-Allow-Headers": "authorization, apikey, content-type",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
 };
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
