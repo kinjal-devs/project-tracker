@@ -386,3 +386,23 @@ body[data-theme="dark"] .github-setup-note{background:#1a2030;border-color:#3a42
 .forest-scene-caption{top:52%;box-shadow:0 10px 24px #315d3430}
 .forest-growth{background:#fffaf0f2;box-shadow:0 8px 20px #315d3528}
 @media(hover:hover){.garden-art{transition:filter .35s,transform .35s}.forest-scene:hover .garden-art{filter:drop-shadow(0 28px 18px #315d3538);transform:translateY(-3px)}}
+
+/* Tiny Town: soft pastel isometric home */
+.town-home{max-width:760px}
+.town-top .forest-logo{background:#f8e5d9;color:#b97869}
+.town-top .forest-brand{color:#72584e}
+.town-top .forest-brand small{color:#a17f70}
+.town-scene{height:clamp(490px,70vh,650px);background:linear-gradient(180deg,#bde8ee 0%,#f8e8d7 100%);border:1px solid #fff4e8;box-shadow:0 18px 42px #8a9d8c2b}
+.town-art{filter:drop-shadow(0 22px 18px #617d6826);animation:diorama-arrive .9s cubic-bezier(.2,.75,.2,1) both}
+.town-caption{top:53%;background:#fffaf0ed;color:#755b50}
+.town-caption small{color:#a18475}
+.town-growth{background:#fffaf0f2;color:#765f53}
+.town-growth span{color:#a78d7c}
+.town-progress{border-color:#f0e2d6}
+.town-progress .forest-progress-head strong{color:#876b5d}
+.town-progress .forest-progress-track{background:#f5ece2}
+.town-progress .forest-progress-track i{background:linear-gradient(90deg,#f0b6a8,#e39b82)}
+.town-shortcuts button{border-color:#f0e3d8;color:#876b5d}
+.town-home .streak-panel{border-color:#f0e3d8}
+.town-home .streak-source-options label{background:#fff8f0}
+@media(max-width:420px){.town-scene{height:490px}.town-caption{width:84%}.town-growth{left:9px;right:9px}}
