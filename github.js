@@ -71,7 +71,6 @@
       provider: 'github',
       options: {
         redirectTo: 'https://kinjal-devs.github.io/project-tracker/?github_connect=1',
-        skipBrowserRedirect: true,
         scopes: 'read:user user:email'
       }
     });
@@ -82,7 +81,7 @@
       toast(message);
       return;
     }
-    window.location.assign(authData.url);
+    // Supabase JS performs the same-window redirect itself when skipBrowserRedirect is false.
   }
   async function refresh() {
     const key = document.querySelector('#githubAnonKey')?.value.trim();
