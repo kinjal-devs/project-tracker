@@ -28,6 +28,33 @@ Deno.serve(async req => {
   if (req.method !== "GET" && req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const url = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  // Proxy GitHub Device Flow through this edge function to avoid browser CORS failures.
+  if (req.method === "POST") {
+    const body = await req.clone().json().catch(() => ({}));
+    if (body.action === "device_code") {
+      const response = await fetch("https://github.com/login/device/code", {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ client_id: "Ov23lizIuocxIrqWCmIq", scope: "read:user" }),
+      });
+      const result = await response.json().catch(() => ({}));
+      return json(result, response.ok ? 200 : response.status);
+    }
+    if (body.action === "device_token") {
+      if (!body.device_code) return json({ error: "missing_device_code", error_description: "The device code is missing." }, 400);
+      const response = await fetch("https://github.com/login/oauth/access_token", {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: "Ov23lizIuocxIrqWCmIq",
+          device_code: String(body.device_code),
+          grant_type: "urn:ietf:params:oauth:grant-type:device_code",
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      return json(result, response.ok ? 200 : response.status);
+    }
+  }
   const privateKey = Deno.env.get("GITHUB_APP_PRIVATE_KEY");
   if (!privateKey) return json({ error: "GitHub App private key is not configured in Supabase yet." }, 503);
   const auth = req.headers.get("authorization") || "";
