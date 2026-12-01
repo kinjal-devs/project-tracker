@@ -318,3 +318,54 @@ body[data-theme="dark"] .github-setup-note{background:#1a2030;border-color:#3a42
 .streak-add{border:0;background:#2e9664;color:#fff;border-radius:10px;padding:10px 14px;font-weight:700}.streak-add:hover{background:#247c51}
 .streak-completion-note{font-size:12px;color:var(--muted);margin-top:10px}
 @media(max-width:760px){.streak-hero{grid-template-columns:1fr}.streak-habits{grid-template-columns:1fr}.streak-panel{padding:14px}.streak-heatmap{grid-template-columns:repeat(53,9px);overflow-x:auto}.streak-week{grid-template-rows:repeat(7,9px)}.streak-cell{height:9px}}
+
+
+/* Full-screen portrait forest home for Streak */
+.forest-home{max-width:620px;margin:0 auto;padding:0 0 24px}
+.forest-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 15px}
+.forest-brand{display:flex;align-items:center;gap:9px;color:#174d37}
+.forest-logo{width:42px;height:42px;border-radius:15px;background:#dff4d8;display:grid;place-items:center;font-size:26px;color:#378a55}
+.forest-brand strong{display:block;font:800 24px Manrope;letter-spacing:-.8px}
+.forest-brand small{display:block;font-size:10px;color:#6e9477;font-weight:700;margin-top:1px}
+.forest-pills{display:flex;gap:6px}.forest-pills span{background:#fff;border:1px solid #dcebd9;border-radius:30px;padding:8px 11px;font-size:12px;color:#315f42;box-shadow:0 3px 10px #245c3110}
+.forest-scene{height:clamp(390px,57vh,560px);position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(180deg,#a9e5dc 0%,#d6f0ce 48%,#8acb79 100%);box-shadow:0 12px 28px #285d351c;isolation:isolate}
+.forest-sky{position:absolute;inset:0 0 42%;background:linear-gradient(180deg,#8dd8df,#d7f1d5 80%,#c5eab4);z-index:-3}
+.forest-sun{position:absolute;right:17%;top:9%;width:68px;height:68px;border-radius:50%;background:#fff0b2;box-shadow:0 0 0 14px #fff0b22b,0 0 50px #fff4c8;z-index:-2}
+.forest-canopy{position:absolute;top:-55px;font-size:180px;line-height:1;filter:drop-shadow(0 8px 3px #255a2c24);z-index:-1}
+.canopy-left{left:-42px}.canopy-right{right:-44px;top:-30px;font-size:160px}
+.forest-ground{position:absolute;left:-8%;right:-8%;bottom:-65px;height:56%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0%,#b7df82 0 20%,#75bd65 58%,#4e9b55 100%);z-index:-1}
+.forest-cottage{position:absolute;right:12%;top:19%;width:145px;height:135px;filter:drop-shadow(0 7px 4px #315d3430)}
+.cottage-roof{position:absolute;top:0;left:0;width:145px;height:68px;background:repeating-linear-gradient(0deg,#c65e48 0 8px,#dc7958 8px 13px);clip-path:polygon(50% 0,100% 75%,93% 100%,7% 100%,0 75%);border:2px solid #a64c3d}
+.cottage-house{position:absolute;bottom:0;left:13px;right:13px;height:83px;background:#f4d5a0;border:3px solid #a86d43;border-radius:8px 8px 3px 3px;display:flex;align-items:center;justify-content:space-around;font-size:20px}
+.cottage-house b{font-size:27px;align-self:flex-end}
+.forest-path{position:absolute;right:26%;bottom:0;width:100px;height:47%;background:repeating-linear-gradient(180deg,#e9d5a4 0 17px,#d7bf8c 17px 20px);clip-path:polygon(39% 0,66% 0,100% 100%,0 100%);opacity:.95}
+.forest-pond{position:absolute;left:-3%;bottom:8%;width:38%;height:19%;border:8px solid #7eaa70;border-radius:50%;background:linear-gradient(145deg,#69c9d1,#2695ad);box-shadow:inset 0 0 0 4px #a5e6dc;color:#fff;font-size:23px;display:flex;align-items:center;justify-content:space-around;transform:rotate(-8deg)}
+.forest-bloom{position:absolute;font-size:31px;filter:drop-shadow(0 3px 2px #315d3425)}
+.bloom-a{left:12%;bottom:25%}.bloom-b{right:12%;bottom:25%}.bloom-c{left:48%;bottom:12%}
+.forest-buddy{position:absolute;left:12%;bottom:22%;font-size:45px;filter:drop-shadow(0 5px 2px #315d3425)}
+.forest-butterfly{position:absolute;left:42%;top:27%;font-size:25px;animation:forest-float 4s ease-in-out infinite}
+.forest-message{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(78%,300px);display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff8e8ed;border:1px solid #fff;border-radius:17px;box-shadow:0 6px 16px #315d3420;color:#345e3f}
+.forest-message>span{font-size:27px}.forest-message strong{display:block;font:800 12px Manrope}.forest-message small{display:block;font-size:10px;color:#719079;margin-top:3px}
+.forest-sprouts{position:absolute;left:13%;right:13%;bottom:3%;display:flex;justify-content:space-around;align-items:end;font-size:34px;filter:drop-shadow(0 4px 2px #315d3425)}
+@keyframes forest-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+.forest-progress{margin:13px 0;background:#fff;border:1px solid #e3eddf;border-radius:19px;padding:15px 16px;box-shadow:0 5px 16px #285d350b}
+.forest-progress-head{display:flex;align-items:center;justify-content:space-between}.forest-progress-head small{display:block;font-size:9px;letter-spacing:1px;font-weight:800;color:#8ba28b}.forest-progress-head strong{display:block;font:800 15px Manrope;color:#315f42;margin-top:4px}.forest-progress-head>span{font-size:24px}
+.forest-progress-track{height:8px;background:#edf3e9;border-radius:10px;overflow:hidden;margin:12px 0 9px}.forest-progress-track i{display:block;height:100%;background:linear-gradient(90deg,#91c96f,#3f9d65);border-radius:10px}
+.forest-progress-stats{display:flex;justify-content:space-between;gap:8px;color:#739078;font-size:10px;font-weight:700}
+.forest-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 17px}
+.forest-shortcuts button{border:1px solid #e4eddf;background:#fff;border-radius:15px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#476d4f;font-size:10px;font-weight:800;box-shadow:0 3px 10px #285d3509}
+.forest-shortcuts button span{font-size:23px}
+.forest-footer-note{text-align:center;color:#81a083;font-size:11px;padding:7px 0 2px}
+.streak-home-active{background:#f1f8ed}
+.streak-home-active .topbar{height:0;min-height:0;padding:0;border:0;background:transparent;overflow:visible;position:relative;z-index:8}
+.streak-home-active .crumb,.streak-home-active .top-actions{display:none}
+.streak-home-active .mobile-menu{position:fixed;top:14px;right:14px;z-index:9;width:38px;height:38px;border-radius:13px;background:#fff;color:#386e4b;box-shadow:0 3px 12px #204b291f}
+.streak-home-active .content{padding-top:15px;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.streak-home-active #quickAdd{display:none}
+.streak-home-active .bottom-nav{background:#fffffff2;border-color:#e0eadc}
+.streak-home-active .bottom-nav button.active{color:#368653}
+.streak-home-active .bottom-nav button.active span{background:#e7f4df}
+.streak-home-active .streak-panel{border-color:#e4eddf;box-shadow:0 4px 14px #285d350a}
+.streak-home-active .streak-source-options label{background:#f5faf2}
+@media(min-width:721px){.forest-home{max-width:620px}.streak-home-active .content{padding-top:22px}.streak-scene{height:480px}}
+@media(max-width:420px){.forest-scene{height:430px}.forest-cottage{right:8%;transform:scale(.9);transform-origin:top right}.forest-message{top:49%}.forest-shortcuts{gap:6px}.forest-shortcuts button{min-height:70px}.forest-brand strong{font-size:22px}.forest-pills span{padding:7px 9px}}
