@@ -60,7 +60,7 @@
       if (result.session) status.textContent = 'Signed in with GitHub. Tap Refresh repositories to load your repositories.';
     }
   }
-  async function connect() {
+  async function connect(authWindow) {
     const key = SUPABASE_PUBLIC_KEY;
     const status = document.querySelector('#githubStatus');
     const button = document.querySelector('[data-github-action="connect"]');
@@ -82,6 +82,7 @@
         throw new Error('Device-code request returned HTTP ' + response.status + ': ' + detail);
       }
       const verifyLink = '<a class="btn" style="display:inline-block;margin:8px 0" href="' + VERIFY_URL + '" target="_blank" rel="noopener">Enter code on GitHub</a>';
+      if (authWindow && !authWindow.closed) authWindow.location.href = VERIFY_URL;
       if (status) status.innerHTML = '<strong>Your GitHub code: <span style="font-size:1.25em;letter-spacing:.12em">' + esc(device.user_code) + '</span></strong><br>' + verifyLink + '<br><small>Enter this code on GitHub, approve Project Tracker, then return here. Keep this page open.</small>';
       if (button) { button.disabled = true; button.textContent = 'Waiting for approval…'; }
       let interval = Math.max(5, Number(device.interval) || 5) * 1000;
@@ -160,7 +161,7 @@
     event.preventDefault();
     event.stopImmediatePropagation();
     const action = button.dataset.githubAction;
-    if (action === 'connect') connect();
+    if (action === 'connect') { const authWindow = window.open(VERIFY_URL, 'github-device-authorization'); connect(authWindow); }
     else if (action === 'refresh') refresh();
     else if (action === 'disconnect') {
       sessionStorage.removeItem(DEVICE_TOKEN);
