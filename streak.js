@@ -46,7 +46,40 @@
   }
   function home(){
     const done=db.habits.filter(h=>!h.archived&&habitDone(h)).length,total=db.habits.filter(h=>!h.archived).length;
-    return '<div class="streak-hero"><section class="streak-welcome"><h1>Welcome to Streak ✨</h1><p>Small things you complete today become something bigger over time.</p><div class="streak-kpis"><div class="streak-kpi"><strong>'+done+'/'+total+'</strong><small>Habits today</small></div><div class="streak-kpi"><strong>'+filtered().length+'</strong><small>Tracked completions</small></div><div class="streak-kpi"><strong>'+db.projects.length+'</strong><small>Projects in progress</small></div></div></section>'+garden()+'</div>'+todayHabits(4)+graph()+'<div class="streak-panel"><div class="streak-panel-head"><div><h2>Your projects</h2><p>Keep moving the things that matter.</p></div><button class="btn secondary" data-view="projects">Open projects</button></div>'+projectRows()+'</div>';
+    const tracked=filtered().length;
+    return `
+      <div class="forest-home">
+        <header class="forest-top">
+          <div class="forest-brand"><span class="forest-logo">✿</span><div><strong>Streak</strong><small>Grow a little every day ♡</small></div></div>
+          <div class="forest-pills"><span>🌱 <b>${tracked}</b></span><span>🔥 <b>${done}/${total}</b></span></div>
+        </header>
+        <section class="forest-scene" aria-label="Your growing forest garden">
+          <div class="forest-sky"></div><div class="forest-sun"></div>
+          <div class="forest-canopy canopy-left">🌳</div><div class="forest-canopy canopy-right">🌳</div>
+          <div class="forest-cottage"><div class="cottage-roof"></div><div class="cottage-house"><span>🪟</span><b>🚪</b><span>🪟</span></div></div>
+          <div class="forest-path"></div>
+          <div class="forest-pond"><span>🪷</span><span>💧</span></div>
+          <div class="forest-bloom bloom-a">🌼</div><div class="forest-bloom bloom-b">🌸</div><div class="forest-bloom bloom-c">🌻</div>
+          <div class="forest-buddy">🐇</div><div class="forest-butterfly">🦋</div>
+          <div class="forest-message"><span>🌿</span><div><strong>Your little corner of the world</strong><small>Every completed step helps it bloom.</small></div></div>
+          <div class="forest-ground"></div>
+          <div class="forest-sprouts"><span>🌱</span><span>🌿</span><span>🌼</span><span>🌷</span><span>🌱</span></div>
+        </section>
+        <section class="forest-progress">
+          <div class="forest-progress-head"><div><small>TODAY IN YOUR GARDEN</small><strong>${done} of ${total} habits done</strong></div><span>✨</span></div>
+          <div class="forest-progress-track"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>
+          <div class="forest-progress-stats"><span>🌱 ${tracked} tracked actions</span><span>🌳 ${db.projects.length} projects</span></div>
+        </section>
+        <section class="forest-shortcuts" aria-label="Quick actions">
+          <button data-view="habits"><span>🌱</span>Habits</button>
+          <button data-view="tasks"><span>☑️</span>Tasks</button>
+          <button data-view="projects"><span>🧺</span>Projects</button>
+          <button data-view="calendar"><span>🗓️</span>Calendar</button>
+        </section>
+        ${todayHabits(3)}
+        ${graph()}
+        <div class="forest-footer-note">A garden grows one little step at a time ♡</div>
+      </div>`;
   }
   function habitsPage(){
     const active=db.habits.filter(h=>!h.archived);
