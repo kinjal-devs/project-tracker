@@ -94,8 +94,8 @@
     });
   }
   render=function(){
+    document.body.classList.toggle('streak-home-active',view==='streak');
     if(view==='streak'||view==='habits'){
-      document.body.classList.toggle('streak-home-active',view==='streak');
       nav();$('#content').innerHTML=view==='streak'?home():habitsPage();
       $('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
       return;
