@@ -56,18 +56,18 @@
           <div class="forest-brand"><span class="forest-logo">✿</span><div><strong>Streak</strong><small>Grow a little every day ♡</small></div></div>
           <div class="forest-pills"><span>🌱 <b>${tracked}</b></span><span>🔥 <b>${done}/${total}</b></span></div>
         </header>
-        <section class="forest-scene" aria-label="Your growing forest garden">
-          <div class="forest-sky"></div><div class="forest-sun"></div>
-          <div class="forest-canopy canopy-left">🌳</div><div class="forest-canopy canopy-right">🌳</div>
-          <div class="forest-cottage"><div class="cottage-roof"></div><div class="cottage-house"><span>🪟</span><b>🚪</b><span>🪟</span></div></div>
-          <div class="forest-path"></div>
-          <div class="forest-pond"><span>🪷</span><span>💧</span></div>
-          <div class="forest-bloom bloom-a">🌼</div><div class="forest-bloom bloom-b">🌸</div><div class="forest-bloom bloom-c">🌻</div>
-          <div class="forest-buddy">🐇</div><div class="forest-butterfly">🦋</div>
-          <div class="forest-message"><span>🌿</span><div><strong>Your little corner of the world</strong><small>Every completed step helps it bloom.</small></div></div>
-          <div class="forest-ground"></div>
-          <div class="forest-sprouts">${grownPlants}</div>
-        </section>
+        <section class="forest-scene" aria-label="Illustrated forest garden">
+<svg class="garden-art" viewBox="0 0 420 560" role="img" aria-label="A cozy cottage in a lush forest with a winding path, pond, flowers and a rabbit" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#94d5d0"/><stop offset="1" stop-color="#e6efc9"/></linearGradient><linearGradient id="gh" x2="0" y2="1"><stop stop-color="#a8d58b"/><stop offset="1" stop-color="#579765"/></linearGradient><linearGradient id="gp" x2="0" y2="1"><stop stop-color="#f4e3bd"/><stop offset="1" stop-color="#c7a579"/></linearGradient></defs>
+<rect width="420" height="560" fill="url(#gs)"/><circle cx="326" cy="91" r="40" fill="#fff0b7"/><circle cx="326" cy="91" r="57" fill="#fff0b7" opacity=".2"/><g fill="#fff" opacity=".5"><ellipse cx="85" cy="92" rx="48" ry="12"/><ellipse cx="111" cy="84" rx="27" ry="17"/></g>
+<path d="M0 260Q70 192 155 244T315 234T420 218V560H0Z" fill="#9dce91"/><path d="M0 318Q92 244 190 294T420 267V560H0Z" fill="#78b979"/><path d="M0 402Q104 337 207 381T420 350V560H0Z" fill="url(#gh)"/><path d="M187 298C160 355 248 373 214 432C193 471 164 506 150 560H328C307 505 281 470 292 431C309 369 249 351 260 298Z" fill="url(#gp)" stroke="#b9976b" stroke-width="3"/>
+<g><path d="M45 310L54 180H76L87 310Z" fill="#80583f"/><path d="M18 214Q-4 180 23 146Q-2 105 42 83Q61 37 102 75Q145 91 125 139Q157 180 119 213Q82 244 18 214Z" fill="#397e58"/><path d="M29 178Q23 143 55 126Q78 91 103 120Q137 135 117 177Q83 209 29 178Z" fill="#5a9c69"/><path d="M345 310L352 170H373L386 310Z" fill="#80583f"/><path d="M309 204Q288 166 320 133Q302 91 346 70Q365 27 402 67Q442 88 419 133Q449 173 410 208Q365 239 309 204Z" fill="#397e58"/><path d="M324 169Q318 135 350 117Q375 84 397 113Q430 129 410 170Q377 202 324 169Z" fill="#5a9c69"/></g>
+<g transform="translate(112 190)"><ellipse cx="92" cy="130" rx="92" ry="15" fill="#416d4a" opacity=".2"/><path d="M13 76L93 12L174 76Z" fill="#b95f4f" stroke="#8d5146" stroke-width="5"/><path d="M24 70L93 19L161 70" fill="none" stroke="#e18b6d" stroke-width="8"/><rect x="27" y="71" width="132" height="77" rx="5" fill="#f5d9a9" stroke="#a87550" stroke-width="4"/><rect x="42" y="91" width="29" height="34" rx="3" fill="#8dc8c4" stroke="#fff0cf" stroke-width="5"/><path d="M56 92V124M43 108H70" stroke="#fff0cf" stroke-width="3"/><rect x="111" y="96" width="30" height="52" rx="4" fill="#986448" stroke="#fff0cf" stroke-width="4"/><circle cx="133" cy="122" r="2.5" fill="#f6d88f"/><rect x="81" y="81" width="24" height="23" rx="3" fill="#8dc8c4" stroke="#fff0cf" stroke-width="4"/></g>
+<g transform="translate(16 382)"><ellipse cx="65" cy="50" rx="68" ry="37" fill="#4b9da2" stroke="#679b70" stroke-width="12"/><ellipse cx="65" cy="48" rx="54" ry="25" fill="#73c8ce"/><path d="M74 34Q85 17 102 30Q91 48 74 34ZM74 34Q59 13 47 29Q57 47 74 34Z" fill="#65a66b"/><circle cx="75" cy="34" r="5" fill="#f2c6cf"/></g>
+<g fill="#f7d67e" stroke="#e6a95f" stroke-width="2"><circle cx="47" cy="330" r="7"/><circle cx="32" cy="344" r="5"/><circle cx="376" cy="366" r="7"/><circle cx="393" cy="383" r="5"/><circle cx="116" cy="487" r="7"/><circle cx="352" cy="475" r="7"/></g>
+<g transform="translate(313 415)"><ellipse cx="27" cy="39" rx="27" ry="9" fill="#3f7549" opacity=".22"/><ellipse cx="26" cy="27" rx="20" ry="15" fill="#f4eee1"/><circle cx="13" cy="15" r="12" fill="#fff8ed"/><path d="M5 8Q-1 -23 9 -19Q18 -15 14 8ZM17 7Q18 -23 27 -17Q32 -10 24 10Z" fill="#f7eee2" stroke="#d9cbb8" stroke-width="2"/><circle cx="9" cy="15" r="2" fill="#594d46"/><circle cx="19" cy="20" r="2" fill="#d98e91"/><ellipse cx="39" cy="26" rx="8" ry="8" fill="#fff8ed"/></g>
+<g fill="#4b8e5c"><ellipse cx="18" cy="531" rx="45" ry="25"/><ellipse cx="402" cy="530" rx="48" ry="27"/></g><g fill="#f7c4c5"><circle cx="22" cy="504" r="7"/><circle cx="39" cy="516" r="6"/><circle cx="390" cy="499" r="7"/><circle cx="373" cy="514" r="6"/></g>
+</svg><div class="forest-scene-caption"><span class="scene-sparkle">✦</span><div><strong>Your little corner of the world</strong><small>Every completed step helps it bloom.</small></div></div><div class="forest-growth"><span>YOUR GARDEN</span><strong>${tracked} little steps</strong><i>${grownCount} / 5 growth stages</i></div></section>
         <section class="forest-progress">
           <div class="forest-progress-head"><div><small>TODAY IN YOUR GARDEN</small><strong>${done} of ${total} habits done</strong></div><span>✨</span></div>
           <div class="forest-progress-track"><i style="width:${total?Math.round(done/total*100):0}%"></i></div>
